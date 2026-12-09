@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCSC-CHINA 官网设计提案总览 | 五版高定方案演示</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #050E1B;
+    --surface: #0A182B;
+    --gold: #C9A96E;
+    --gold-soft: rgba(201, 169, 110, 0.28);
+    --ivory: #F8F4EC;
+    --muted: #93A4BA;
+    --line: rgba(255, 255, 255, 0.09);
+  }
+  body {
+    background: radial-gradient(circle at 20% 0%, rgba(201,169,110,0.09), transparent 40%), var(--bg);
+    color: var(--ivory);
+    font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: "Cormorant Garamond", "Noto Serif SC", "Songti SC", serif; }
+  .mono { font-family: "Bahnschrift", "Segoe UI", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; }
+
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+  header {
+    padding: 36px 0 28px; border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand img { width: 58px; height: 58px; }
+  .brand .en { font-size: 16px; color: var(--gold); font-weight: 700; }
+  .brand .cn { font-size: 13px; color: var(--muted); margin-top: 3px; letter-spacing: 0.06em; }
+  .meta-right { text-align: right; font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+  .meta-right b { color: var(--gold); font-weight: 500; }
+
+  .intro { padding: 54px 0 42px; max-width: 820px; }
+  .kicker { font-size: 11px; color: var(--gold); margin-bottom: 14px; display: inline-flex; align-items: center; gap: 12px; }
+  .kicker::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+  .intro h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.25; font-weight: 600; margin-bottom: 14px; letter-spacing: 0.03em; }
+  .intro p { font-size: 14.5px; line-height: 1.85; color: var(--muted); }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 28px; padding-bottom: 72px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    text-decoration: none; color: inherit;
+    display: flex; flex-direction: column; overflow: hidden;
+    transition: transform 0.35s cubic-bezier(.22,1,.36,1), border-color 0.3s ease, box-shadow 0.35s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px); border-color: var(--gold);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+  }
+  .card-thumb { position: relative; aspect-ratio: 16 / 10.5; overflow: hidden; background: #040B16; border-bottom: 1px solid var(--line); }
+  .card-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.6s ease; }
+  .card:hover .card-thumb img { transform: scale(1.03); }
+  .plan-num {
+    position: absolute; top: 14px; left: 14px;
+    background: rgba(5, 14, 27, 0.85); border: 1px solid var(--gold-soft);
+    color: var(--gold); font-size: 10.5px; padding: 4px 11px; backdrop-filter: blur(8px);
+  }
+  .rec-badge {
+    position: absolute; top: 14px; right: 14px;
+    background: var(--gold); color: #050E1B; font-size: 10px; font-weight: 700; padding: 4px 10px;
+  }
+  .card-body { padding: 24px 26px 26px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-body h2 { font-size: 21px; font-weight: 600; margin-bottom: 4px; color: #fff; }
+  .card-body .sub { font-size: 12px; color: var(--gold); margin-bottom: 12px; font-style: italic; }
+  .card-body p { font-size: 13px; line-height: 1.75; color: var(--muted); margin-bottom: 20px; }
+  .card-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .swatches { display: flex; gap: 6px; }
+  .sw { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); }
+  .launch { font-size: 12px; color: var(--gold); letter-spacing: 0.1em; font-weight: 600; }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 28px 0 42px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    font-size: 12px; color: var(--muted);
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="assets/logo-gold.png" alt="NCSC-China">
+        <div>
+          <div class="en mono">NCSC — CHINA · OFFICIAL WEBSITE PROPOSALS</div>
+          <div class="cn">脊骨神经运动医学委员会 — 中国区分会 · 五版官网交互方案演示</div>
+        </div>
+      </div>
+      <div class="meta-right">
+        <div>Official Member of <b>FICS</b> · Established March 2025</div>
+        <div>全部 27 项影像资产 · 中英双语实时切换 · 会员核验与高清灯箱</div>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div class="kicker mono">FIVE CURATED DESIGN DIRECTIONS</div>
+      <h1 class="serif">委员会官网 · 五版高定交互方案总览</h1>
+      <p>以下五版均为完整可交互、桌面与移动端自适应的正式级官网版本。每版均完整承载 FICS 官方背书、四大组织使命、三大临床评估体系、横向滑动展廊（全量 27 项实拍与高清灯箱）、李鹏博士全部 9 项权威头衔及官方会员认证档案。</p>
+    </section>
+
+    <main class="grid">
+      <a class="card" href="plan-1.html">
+        <div class="card-thumb">
+          <img src="assets/thumb-1.jpg" alt="方案一预览">
+          <span class="plan-num mono">PLAN 01</span>
+          <span class="rec-badge mono">RECOMMENDED</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="serif">方案一 · 国际奥委 典雅学院派</h2>
+            <div class="sub serif">Institutional Heritage &amp; Swiss Editorial</div>
+            <p>承袭官方徽章深牛津蓝与暖象牙白基因，辅以哑光香槟金与博物馆级横向展廊，右侧配备实时联动官方钢印会员电子认证卡，权威庄重。</p>
+          </div>
+          <div class="card-foot">
+            <div class="swatches"><span class="sw" style="background:#06213F"></span><span class="sw" style="background:#FBF8F3"></span><span class="sw" style="background:#B5945B"></span></div>
+            <span class="launch mono">进入完整交互版</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="plan-2.html">
+        <div class="card-thumb">
+          <img src="assets/thumb-2.jpg" alt="方案二预览">
+          <span class="plan-num mono">PLAN 02</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="serif">方案二 · 神经脊柱 黑金竞技殿堂</h2>
+            <div class="sub serif">Obsidian Precision &amp; Olympic Performance</div>
+            <p>深曜石黑金高奢暗调，定制神经脊柱拓扑视窗与烫金徽章，电影级影调分级横滑展廊与暗黑会员核验终端，视觉张力与前卫质感拉满。</p>
+          </div>
+          <div class="card-foot">
+            <div class="swatches"><span class="sw" style="background:#070B12"></span><span class="sw" style="background:#D4B276"></span><span class="sw" style="background:#5CC8FF"></span></div>
+            <span class="launch mono">进入完整交互版</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="plan-3.html">
+        <div class="card-thumb">
+          <img src="assets/thumb-3.jpg" alt="方案三预览">
+          <span class="plan-num mono">PLAN 03</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="serif">方案三 · 东方气韵 新中式国际医学馆</h2>
+            <div class="sub serif">Contemporary Oriental Monograph</div>
+            <p>宣纸素白、黛青墨蓝与克制朱砂红呼应中国国家队荣耀底色；采用东方书画“手卷”式横向长卷展廊与典籍章节体例，独具文化辨识度。</p>
+          </div>
+          <div class="card-foot">
+            <div class="swatches"><span class="sw" style="background:#F7F3EB"></span><span class="sw" style="background:#0B2545"></span><span class="sw" style="background:#9B2226"></span></div>
+            <span class="launch mono">进入完整交互版</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="plan-4.html">
+        <div class="card-thumb">
+          <img src="assets/thumb-4.jpg" alt="方案四预览">
+          <span class="plan-num mono">PLAN 04</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="serif">方案四 · 精密医疗 极简白银临床风</h2>
+            <div class="sub serif">Clinical Minimalism &amp; Biomechanical Lab</div>
+            <p>严谨瑞士建筑 1px 网格与 Bento 模块化首屏，配分段刻度式临床案例滑轨及可按城市筛选的官方注册表（Registry），凸显循证科研高度。</p>
+          </div>
+          <div class="card-foot">
+            <div class="swatches"><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#072448"></span><span class="sw" style="background:#1A5FA8"></span></div>
+            <span class="launch mono">进入完整交互版</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="plan-5.html">
+        <div class="card-thumb">
+          <img src="assets/thumb-5.jpg" alt="方案五预览">
+          <span class="plan-num mono">PLAN 05</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="serif">方案五 · 世界赛场 纪实画报叙事风</h2>
+            <div class="sub serif">Editorial Documentary &amp; Global Federation</div>
+            <p>全幅成都世运会封面级首屏、深海蓝与暖米白明暗分幕、Monocle 杂志级宽幅横向画报及封面人物专访排版，人物温度与国际赛场氛围兼备。</p>
+          </div>
+          <div class="card-foot">
+            <div class="swatches"><span class="sw" style="background:#082340"></span><span class="sw" style="background:#FAF7F2"></span><span class="sw" style="background:#C5A059"></span></div>
+            <span class="launch mono">进入完整交互版</span>
+          </div>
+        </div>
+      </a>
+    </main>
+
+    <footer>
+      <div>© 2025 NCSC-CHINA · 脊骨神经运动医学委员会-中国区分会</div>
+      <div>FICS Official Directory: <a href="https://fics.sport/asia-2/" target="_blank" rel="noopener">https://fics.sport/asia-2/</a> &nbsp;·&nbsp; Contact: <a href="mailto:fresh200@163.com">fresh200@163.com</a></div>
+    </footer>
+  </div>
+</body>
+</html>

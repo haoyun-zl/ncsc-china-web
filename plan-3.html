@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCSC-CHINA | 脊骨神经运动医学委员会-中国区分会（方案三）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --paper: #F7F3EB;
+    --paper-deep: #EFE9DC;
+    --indigo: #0B2545;
+    --vermilion: #9B2226;
+    --ink: #1C2633;
+    --muted: #616B77;
+    --line: rgba(11, 37, 69, 0.13);
+    --pad-x: clamp(20px, 5.2vw, 76px);
+  }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .serif { font-family: "Noto Serif SC", "STZhongsong", "Songti SC", serif; }
+  .en-serif { font-family: "Georgia", "Palatino Linotype", serif; }
+  .mono { font-family: "Bahnschrift", "Segoe UI", sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  .header {
+    position: sticky; top: 0; z-index: 100;
+    padding: 18px var(--pad-x); display: flex; justify-content: space-between; align-items: center; gap: 18px;
+    border-bottom: 1px solid var(--line); background: rgba(247,243,235,0.95); backdrop-filter: blur(10px);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .brand img { width: 48px; height: 48px; }
+  .brand-cn { font-size: 16.5px; font-weight: 600; color: var(--indigo); letter-spacing: 0.08em; }
+  .brand-en { font-size: 10.5px; color: var(--muted); letter-spacing: 0.14em; margin-top: 2px; }
+  .nav { display: flex; align-items: center; gap: 26px; font-size: 13px; color: var(--indigo); letter-spacing: 0.06em; }
+  .nav a { text-decoration: none; color: inherit; transition: color 0.2s; }
+  .nav a:hover, .nav a.active { color: var(--vermilion); font-weight: 600; }
+  .seal-btn { background: transparent; border: 1.5px solid var(--vermilion); color: var(--vermilion); padding: 5px 13px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .seal-btn:hover { background: var(--vermilion); color: var(--paper); }
+
+  .hero {
+    padding: clamp(44px, 4.8vw, 64px) var(--pad-x); display: grid; grid-template-columns: 58px 1fr 0.92fr; gap: clamp(24px, 3vw, 40px); align-items: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .vertical-index {
+    writing-mode: vertical-rl; text-orientation: mixed; font-size: 11.5px; letter-spacing: 0.26em;
+    color: var(--muted); border-right: 1px solid var(--line); padding-right: 18px;
+    white-space: nowrap; display: flex; align-items: center; gap: 16px;
+  }
+  .red-mark { writing-mode: horizontal-tb; background: var(--vermilion); color: var(--paper); width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+  .seal-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--vermilion); font-weight: 600; margin-bottom: 18px; }
+  .seal-tag::before { content: "印"; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 1.5px solid var(--vermilion); font-size: 11px; flex-shrink: 0; }
+  .hero h1 { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.26; font-weight: 600; color: var(--indigo); letter-spacing: 0.05em; margin-bottom: 14px; }
+  .hero .en-title { font-size: 15.5px; color: #4A5A6E; font-style: italic; margin-bottom: 20px; line-height: 1.55; }
+  .hero .lead { font-size: 14px; line-height: 1.9; color: #465160; margin-bottom: 28px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn-indigo { background: var(--indigo); color: var(--paper); padding: 13px 26px; font-size: 13px; letter-spacing: 0.1em; text-decoration: none; }
+  .btn-paper { border: 1px solid var(--indigo); color: var(--indigo); padding: 13px 24px; font-size: 13px; letter-spacing: 0.1em; text-decoration: none; }
+
+  .diptych { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+  .scroll-photo { background: #fff; padding: 9px 9px 14px; border: 1px solid var(--line); box-shadow: 0 16px 36px rgba(11,37,69,0.07); }
+  .scroll-photo img { width: 100%; object-fit: cover; display: block; object-position: center 20%; }
+  .scroll-photo.tall img { height: clamp(240px, 24vw, 340px); } .scroll-photo.short img { height: clamp(195px, 19vw, 275px); }
+  .scroll-photo .cap { margin-top: 10px; font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
+  .scroll-photo .cap b { color: var(--vermilion); }
+
+  .chapter {
+    padding: clamp(44px, 4.5vw, 58px) var(--pad-x); border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: 220px 1fr; gap: 44px;
+  }
+  .chapter.tinted { background: rgba(255,255,255,0.48); }
+  .chap-aside .num { display: inline-block; color: var(--vermilion); font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; padding-bottom: 7px; border-bottom: 2px solid var(--vermilion); margin-bottom: 12px; }
+  .chap-aside h2 { font-size: 25px; color: var(--indigo); font-weight: 600; letter-spacing: 0.05em; margin-bottom: 10px; line-height: 1.35; }
+  .chap-aside p { font-size: 12.2px; color: var(--muted); line-height: 1.78; }
+
+  .mission-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
+  .m-card { background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--indigo); padding: 18px; }
+  .m-card .m-en { font-size: 10px; color: var(--vermilion); font-weight: 700; margin-bottom: 6px; }
+  .m-card h4 { font-size: 16px; color: var(--indigo); margin-bottom: 6px; }
+  .m-card p { font-size: 12px; line-height: 1.7; color: #4A5564; }
+  .method-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .me-box { background: var(--paper-deep); padding: 16px 20px; border-left: 3px solid var(--vermilion); }
+  .me-box h5 { font-size: 14.5px; color: var(--indigo); margin-bottom: 5px; }
+  .me-box p { font-size: 12px; color: #4C5766; line-height: 1.65; }
+
+  /* Handscroll Slider */
+  .handscroll-sec { padding: clamp(44px, 4.5vw, 58px) 0 clamp(44px, 4.5vw, 56px) var(--pad-x); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .hs-header {
+    padding-right: var(--pad-x); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
+    margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line);
+  }
+  .hs-header .tag { font-size: 11px; color: var(--vermilion); font-weight: 700; letter-spacing: 0.16em; margin-bottom: 6px; }
+  .hs-header h2 { font-size: clamp(22px, 2.2vw, 28px); color: var(--indigo); font-weight: 600; letter-spacing: 0.06em; }
+  .hs-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hs-tab { padding: 7px 16px; font-size: 12.5px; color: var(--muted); font-family: inherit; border: 1px solid var(--line); background: rgba(255,255,255,0.6); }
+  .hs-tab.active { background: var(--indigo); color: var(--paper); border-color: var(--indigo); }
+  .hs-tab i { font-style: normal; font-size: 10.5px; margin-left: 6px; opacity: 0.78; }
+
+  .hs-rail-outer { position: relative; }
+  .hs-fade { position: absolute; top: 0; right: 0; bottom: 0; width: 95px; z-index: 3; pointer-events: none; background: linear-gradient(90deg, rgba(247,243,235,0) 0%, rgba(247,243,235,0.95) 100%); }
+  .hs-track { gap: 22px; padding-right: 95px; padding-bottom: 8px; }
+  .hs-panel { width: 388px; flex-shrink: 0; background: #fff; border: 1px solid var(--line); padding: 12px 12px 16px; position: relative; }
+  .hs-panel::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2.5px; background: linear-gradient(90deg, var(--indigo) 78%, var(--vermilion) 78%); }
+  .hs-panel img { width: 100%; height: 242px; object-fit: cover; display: block; margin-bottom: 12px; }
+  .hs-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--vermilion); font-weight: 700; margin-bottom: 5px; }
+  .hs-panel h4 { font-size: 16.5px; color: var(--indigo); margin-bottom: 5px; }
+  .hs-panel p { font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+  .hs-ruler { margin-top: 24px; padding-right: var(--pad-x); display: flex; align-items: center; gap: 24px; }
+  .hs-line { flex: 1; height: 2px; background: rgba(11,37,69,0.14); position: relative; }
+  .hs-fill { position: absolute; left: 0; top: 0; width: 32%; height: 2px; background: var(--vermilion); transition: width 0.1s linear; }
+
+  .chair-spread { display: grid; grid-template-columns: 265px 1fr; gap: 34px; }
+  .chair-portrait { background: #fff; padding: 10px; border: 1px solid var(--line); }
+  .chair-portrait img { width: 100%; height: 295px; object-fit: cover; object-position: center 18%; display: block; }
+  .chair-portrait .plate { text-align: center; padding-top: 10px; }
+  .chair-portrait .plate strong { font-size: 18px; color: var(--indigo); display: block; }
+  .chair-portrait .plate span { font-size: 11.5px; color: var(--muted); font-style: italic; }
+  .quote-bar { border-left: 3px solid var(--vermilion); padding-left: 18px; font-size: 13.8px; line-height: 1.9; color: #313D4D; margin-bottom: 20px; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pillar { background: var(--paper-deep); padding: 16px 18px; border-top: 2px solid var(--indigo); }
+  .pillar h5 { font-size: 12.5px; color: var(--vermilion); margin-bottom: 8px; letter-spacing: 0.08em; }
+  .pillar li { list-style: none; font-size: 12px; line-height: 1.8; color: var(--indigo); }
+
+  .ledger-search { display: flex; background: #fff; border: 1px solid var(--line); padding: 9px 14px; margin-bottom: 16px; max-width: 400px; }
+  .ledger-search input { flex: 1; border: none; outline: none; font-size: 13px; color: var(--ink); font-family: inherit; }
+  .ledger-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+  .ledger-card { background: #fff; border: 1px solid var(--line); padding: 20px 22px; position: relative; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .ledger-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(11,37,69,0.08); }
+  .ledger-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--indigo) 70%, var(--vermilion) 70%); }
+  .ledger-id { display: inline-block; font-size: 11.5px; color: var(--vermilion); font-weight: 700; border: 1px solid rgba(155,34,38,0.35); padding: 2px 9px; margin-bottom: 12px; }
+  .ledger-name { font-size: 21px; color: var(--indigo); font-weight: 600; margin-bottom: 10px; }
+  .ledger-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding-top: 10px; border-top: 1px dashed var(--line); }
+  .contact-ledger { background: var(--paper-deep); padding: 18px 24px; border: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--indigo); }
+  .contact-ledger a { color: var(--vermilion); font-weight: 600; text-decoration: none; }
+
+  .footer {
+    background: var(--indigo); color: rgba(247,243,235,0.86); padding: 36px var(--pad-x) 76px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; border-top: 4px solid var(--vermilion);
+  }
+  .f-left { display: flex; align-items: center; gap: 16px; }
+  .f-left img { width: 46px; height: 46px; }
+  .f-right { text-align: right; font-size: 12.5px; line-height: 1.85; }
+  .f-right a { color: #F2D3A0; text-decoration: none; }
+
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .vertical-index { display: none; }
+    .chapter, .chair-spread { grid-template-columns: 1fr; gap: 24px; }
+    .mission-grid, .ledger-grid { grid-template-columns: 1fr 1fr; }
+    .method-row, .pillars { grid-template-columns: 1fr; }
+    .nav a { display: none; }
+  }
+  @media (max-width: 640px) {
+    .mission-grid, .ledger-grid, .diptych { grid-template-columns: 1fr; }
+    .hs-panel { width: 300px; }
+    .hs-panel img { height: 200px; }
+    .f-right { text-align: left; }
+  }
+</style>
+</head>
+<body data-theme="oriental" data-plan="3" data-default-chapter="teams">
+  <header class="header">
+    <a class="brand" href="#top">
+      <img src="assets/logo-navy.png" alt="NCSC-China">
+      <div>
+        <div class="brand-cn serif" data-i18n="brandCn">脊骨神经运动医学委员会 · 中国区分会</div>
+        <div class="brand-en mono">NATIONAL COUNCIL OF SPORTS CHIROPRACTIC — CHINA</div>
+      </div>
+    </a>
+    <nav class="nav">
+      <a class="active" href="#about">卷壹 · 立会</a>
+      <a href="#archive">卷贰 · 影像长卷</a>
+      <a href="#chairman">卷叁 · 执委领衔</a>
+      <a href="#registry">卷肆 · 认证名录</a>
+      <button type="button" id="ncsc-lang-toggle" class="seal-btn" data-i18n="langToggle">EN / 中</button>
+    </nav>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="vertical-index serif">
+      <span class="red-mark">中</span>
+      <span>国际脊骨神经运动医学联合会中国区分会 · 贰零贰伍年立</span>
+    </div>
+    <div>
+      <div class="seal-tag">FICS 国际脊骨神经运动医学联合会官方成员 · HTTPS://FICS.SPORT/ASIA-2/</div>
+      <h1 class="serif" data-zh="以脊为柱 · 以医护国<br>融汇中西运动医学典范" data-en="Eastern Heritage · Global Standard<br>Sports Chiropractic in China">以脊为柱 · 以医护国<br>融汇中西运动医学典范</h1>
+      <div class="en-title en-serif">Sports Chiropractic Council-China: promoting, developing &amp; educating sports chiropractic while serving practitioners in China.</div>
+      <p class="lead" data-zh="2025 年 3 月经 FICS 年度大会会员投票正式批准成立。扎根中国竞技体育深厚土壤，统筹接待 2025 成都世界运动会 50 余位全球运动脊医，护航大湾区全运会与国家队奥运周期，铸就国际标准的中国运动脊医典范。" data-en="Approved in March 2025 by FICS Annual General Assembly vote, NCSC-China bridges world-class sports chiropractic standards with China’s Olympic heritage — hosting 50+ international clinicians at Chengdu 2025 and serving the Greater Bay Area National Games.">
+        2025 年 3 月经 FICS 年度大会会员投票正式批准成立。扎根中国竞技体育深厚土壤，统筹接待 2025 成都世界运动会 50 余位全球运动脊医，护航大湾区全运会与国家队奥运周期，铸就国际标准的中国运动脊医典范。
+      </p>
+      <div class="hero-btns">
+        <a class="btn-indigo" href="#archive" data-zh="展阅影像长卷" data-en="Exhibition Scroll">展阅影像长卷</a>
+        <a class="btn-paper" href="https://fics.sport/asia-2/" target="_blank" rel="noopener" data-i18n="ficsOfficial">FICS 亚洲区官方名录</a>
+      </div>
+    </div>
+    <div class="diptych">
+      <div class="scroll-photo tall"><img src="assets/team-winter.jpg" alt="冬奥夺金时刻"><div class="cap"><span>冬奥与国家队荣耀时刻</span><b>国家队保障</b></div></div>
+      <div class="scroll-photo short"><img src="assets/twg-fop.jpg" alt="成都世运会 FOP"><div class="cap"><span>2025 成都世运会 FOP</span><b>FICS 国际协作</b></div></div>
+    </div>
+  </section>
+
+  <section id="about" class="chapter tinted">
+    <div class="chap-aside">
+      <div class="num mono">卷壹 · 立会与弘道</div>
+      <h2 class="serif" data-zh="宗旨与评估之道" data-en="Mandate &amp; Practice">宗旨与评估之道</h2>
+      <p data-zh="推广、发展、教育并服务中国脊骨神经运动医学从业者；融神经功能检测与生物神经力学评估于临床实践。" data-en="Promoting, developing, educating, and serving practitioners in China through neuro-biomechanical science.">推广、发展、教育并服务中国脊骨神经运动医学从业者；融神经功能检测与生物神经力学评估于临床实践。</p>
+    </div>
+    <div>
+      <div class="mission-grid">
+        <div class="m-card"><div class="m-en mono">01 · PROMOTE</div><h4 class="serif" data-zh="学术推广" data-en="Promotion">学术推广</h4><p data-zh="传播国际循证脊骨神经运动医学体系，服务高水平竞技与大众健康。" data-en="Advancing evidence-based sports chiropractic across China.">传播国际循证脊骨神经运动医学体系，服务高水平竞技与大众健康。</p></div>
+        <div class="m-card"><div class="m-en mono">02 · DEVELOP</div><h4 class="serif" data-zh="规范发展" data-en="Development">规范发展</h4><p data-zh="衔接 FICS 国际执业规范，推动中国运动脊医体系高标准发展。" data-en="Aligning clinical standards with FICS international benchmarks.">衔接 FICS 国际执业规范，推动中国运动脊医体系高标准发展。</p></div>
+        <div class="m-card"><div class="m-en mono">03 · EDUCATE</div><h4 class="serif" data-zh="专业教育" data-en="Education">专业教育</h4><p data-zh="携手国内外高校与体育医学研究机构，夯实专业人才培养基石。" data-en="Collaborating with leading universities and sports institutes.">携手国内外高校与体育医学研究机构，夯实专业人才培养基石。</p></div>
+        <div class="m-card"><div class="m-en mono">04 · SERVE</div><h4 class="serif" data-zh="服务从业者" data-en="Practitioners">服务从业者</h4><p data-zh="完善官方会员注册档案，提供国际赛事联合保障与交流平台。" data-en="Maintaining verified practitioner registries and event pathways.">完善官方会员注册档案，提供国际赛事联合保障与交流平台。</p></div>
+      </div>
+      <div class="method-row">
+        <div class="me-box"><h5 class="serif" data-zh="神经功能检测" data-en="Neurological Testing">神经功能检测</h5><p data-zh="精准洞察运动控制与神经传导效率，科学制定赛前激活与赛后恢复策略。" data-en="Evaluating motor control and neural efficiency for peak athletic recovery.">精准洞察运动控制与神经传导效率，科学制定赛前激活与赛后恢复策略。</p></div>
+        <div class="me-box"><h5 class="serif" data-zh="生物神经力学检测" data-en="Biomechanical Assessment">生物神经力学检测</h5><p data-zh="剖析脊柱力学与人体动力链失衡机制，破解运动表现障碍与慢性劳损难题。" data-en="Analyzing spinal mechanics and kinetic-chain loads to unlock performance.">剖析脊柱力学与人体动力链失衡机制，破解运动表现障碍与慢性劳损难题。</p></div>
+        <div class="me-box"><h5 class="serif" data-zh="脊柱与神经行为发育评估" data-en="Spine &amp; Neuro-Development">脊柱与神经行为发育评估</h5><p data-zh="全面覆盖各类脊柱相关问题、运动表现障碍及神经行为发育临床课题。" data-en="Comprehensive evaluation of spinal conditions and neuro-behavioral development.">全面覆盖各类脊柱相关问题、运动表现障碍及神经行为发育临床课题。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive" class="handscroll-sec">
+    <div class="hs-header">
+      <div>
+        <div class="tag mono">卷贰 · 影像长卷</div>
+        <h2 class="serif" data-zh="赛事护航与国家队荣耀" data-en="Major Games &amp; National Team Heritage">赛事护航与国家队荣耀</h2>
+      </div>
+      <div id="ncsc-tabs" class="hs-tabs"></div>
+    </div>
+    <div class="hs-rail-outer">
+      <div class="hs-fade"></div>
+      <div id="ncsc-rail" class="hs-track ncsc-rail-scroll"></div>
+    </div>
+    <div class="hs-ruler">
+      <span id="ncsc-counter" class="mono" style="font-size:11px;color:var(--vermilion);font-weight:700;">01 — 04 / 06</span>
+      <div class="hs-line"><div id="ncsc-scrub-fill" class="hs-fill"></div></div>
+    </div>
+  </section>
+
+  <section id="chairman" class="chapter tinted">
+    <div class="chap-aside">
+      <div class="num mono">卷叁 · 执委领衔</div>
+      <h2 class="serif" data-zh="委员会主席" data-en="Chairman">委员会主席</h2>
+      <p>Dr. Peng Li<br>清华为起点，深耕国家体育总局临床科研，身兼九项海内外学术与体育重职。</p>
+    </div>
+    <div class="chair-spread">
+      <div class="chair-portrait">
+        <img src="assets/dr-li-rings.jpg" alt="李鹏博士">
+        <div class="plate"><strong class="serif">李鹏 博士</strong><span class="en-serif">Dr. Peng Li · FICS China Chair</span></div>
+      </div>
+      <div>
+        <div class="quote-bar" data-zh="李鹏教授先后在清华大学以及国家体育总局从事脊骨神经医学的临床和研究。参与保障过亚运会、奥运会、冬奥会、全运会以及世运会等综合体育赛事，保障过数十支国家队、上百名奥运冠军与世界冠军，以及数千名国家队运动员。擅长通过<strong>神经功能检测</strong>、<strong>生物神经力学检测</strong>来评估各类脊柱相关问题、运动表现障碍以及神经行为发育等问题。" data-en="Dr. Peng Li practiced and researched chiropractic at Tsinghua University and the General Administration of Sport of China, supporting Asian, Olympic, Winter Olympic, National, and World Games for dozens of national teams and 100+ Olympic and World champions.">
+          李鹏教授先后在清华大学以及国家体育总局从事脊骨神经医学的临床和研究。参与保障过亚运会、奥运会、冬奥会、全运会以及世运会等综合体育赛事，保障过数十支国家队、上百名奥运冠军与世界冠军，以及数千名国家队运动员。擅长通过<strong>神经功能检测</strong>、<strong>生物神经力学检测</strong>来评估各类脊柱相关问题、运动表现障碍以及神经行为发育等问题。
+        </div>
+        <div class="pillars">
+          <div class="pillar"><h5 class="serif">国际学位与学会</h5><ul><li>• 美国生命大学脊骨神经医学博士</li><li>• 美国生命大学国际部教授</li><li>• 国际脊骨神经运动医学联合会中国区主席</li><li>• 中国香港运动脊医委员会秘书长</li></ul></div>
+          <div class="pillar"><h5 class="serif">国家体育与奥委体系</h5><ul><li>• 中国奥组委特聘运动表现顾问</li><li>• 国家体育总局运动医学研究所特聘讲师</li><li>• 清华大学 &amp; 国家体育总局临床研究</li></ul></div>
+          <div class="pillar"><h5 class="serif">顶尖高校教研聘任</h5><ul><li>• 北京体育大学外聘教授</li><li>• 上海交通大学硕士研究生行业导师</li><li>• 西南大学运动康复研究所特聘专家</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="registry" class="chapter" style="border-bottom:none;">
+    <div class="chap-aside">
+      <div class="num mono">卷肆 · 认证名录</div>
+      <h2 class="serif" data-zh="会员档案与联络" data-en="Certified Registry">会员档案与联络</h2>
+      <p data-zh="官方核准在册执业会员名录，公开可查，欢迎海内外同仁通过秘书处联络交流。" data-en="Verified NCSC-China practitioners directory and official secretariat contact.">官方核准在册执业会员名录，公开可查，欢迎海内外同仁通过秘书处联络交流。</p>
+    </div>
+    <div>
+      <div class="ledger-search"><input id="ncsc-search" type="search" placeholder="输入会员编号（CN00001）、姓名或工作城市..."></div>
+      <div id="ncsc-registry-cards" class="ledger-grid"></div>
+      <div id="contact" class="contact-ledger">
+        <span>官方联络邮箱：<a href="mailto:fresh200@163.com">fresh200@163.com</a></span>
+        <span>FICS 国际名录：<a href="https://fics.sport/asia-2/" target="_blank" rel="noopener">https://fics.sport/asia-2/</a></span>
+        <span>受理事务：赛事保障 · 学术教育 · 会员核验与入会咨询</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="f-left">
+      <img src="assets/logo-white.png" alt="">
+      <div>
+        <div class="serif" style="font-size:16px;letter-spacing:0.1em;">脊骨神经运动医学委员会 — 中国区分会</div>
+        <div class="mono" style="font-size:10.5px;opacity:0.72;margin-top:4px;">NCSC-CHINA · OFFICIAL MEMBER OF FICS · HTTPS://FICS.SPORT/ASIA-2/</div>
+      </div>
+    </div>
+    <div class="f-right">
+      <div><span data-i18n="emailLabel">官方邮箱</span>：<a href="mailto:fresh200@163.com">fresh200@163.com</a></div>
+      <div style="font-size:11px;opacity:0.65;">© 2025 NCSC-CHINA 版权所有</div>
+    </div>
+  </footer>
+
+  <script src="js/ncsc-data.js"></script>
+  <script src="js/ncsc-engine.js"></script>
+</body>
+</html>
