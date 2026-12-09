@@ -166,13 +166,13 @@
   sw.className = 'ncsc-switcher';
   sw.setAttribute('aria-label', 'Design Preview Switcher');
   sw.innerHTML = `
-    <a href="index.html">总览</a>
+    <a href="index.html" data-zh="总览" data-en="Overview">总览</a>
     <span class="sep"></span>
-    <a href="plan-1.html" class="${currentPlan === '1' ? 'current' : ''}">方案一</a>
-    <a href="plan-2.html" class="${currentPlan === '2' ? 'current' : ''}">方案二</a>
-    <a href="plan-3.html" class="${currentPlan === '3' ? 'current' : ''}">方案三</a>
-    <a href="plan-4.html" class="${currentPlan === '4' ? 'current' : ''}">方案四</a>
-    <a href="plan-5.html" class="${currentPlan === '5' ? 'current' : ''}">方案五</a>
+    <a href="plan-1.html" class="${currentPlan === '1' ? 'current' : ''}" data-zh="方案一" data-en="Plan 01">方案一</a>
+    <a href="plan-2.html" class="${currentPlan === '2' ? 'current' : ''}" data-zh="方案二" data-en="Plan 02">方案二</a>
+    <a href="plan-3.html" class="${currentPlan === '3' ? 'current' : ''}" data-zh="方案三" data-en="Plan 03">方案三</a>
+    <a href="plan-4.html" class="${currentPlan === '4' ? 'current' : ''}" data-zh="方案四" data-en="Plan 04">方案四</a>
+    <a href="plan-5.html" class="${currentPlan === '5' ? 'current' : ''}" data-zh="方案五" data-en="Plan 05">方案五</a>
   `;
   document.body.appendChild(sw);
 
@@ -677,6 +677,9 @@
   function applyLanguage() {
     const dict = DATA.i18n[currentLang];
     document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
+    document.title = currentLang === 'en'
+      ? `NCSC-CHINA | National Council of Sports Chiropractic — China (Plan 0${currentPlan})`
+      : `NCSC-CHINA | 脊骨神经运动医学委员会-中国区分会（方案${['一','二','三','四','五'][Number(currentPlan)-1] || currentPlan}）`;
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const k = el.dataset.i18n;
       if (dict[k]) el.textContent = dict[k];
@@ -694,11 +697,20 @@
 
   /* Init */
   document.addEventListener('DOMContentLoaded', () => {
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    const savedLang = (() => { try { return localStorage.getItem('ncsc_lang'); } catch { return null; } })();
+    if (urlLang === 'en' || urlLang === 'zh') {
+      currentLang = urlLang;
+    } else if (savedLang === 'en' || savedLang === 'zh') {
+      currentLang = savedLang;
+    }
+
     const langBtn = document.getElementById('ncsc-lang-toggle');
     if (langBtn) {
       langBtn.style.cursor = 'pointer';
       langBtn.addEventListener('click', () => {
         currentLang = currentLang === 'zh' ? 'en' : 'zh';
+        try { localStorage.setItem('ncsc_lang', currentLang); } catch {}
         applyLanguage();
       });
     }
@@ -723,9 +735,7 @@
       inlineCard.addEventListener('click', () => openCertModal(selectedMemberId));
     }
 
-    renderExhibition();
     bindRailInteractions();
-    renderRegistry();
-    updateInlineCertCard();
+    applyLanguage();
   });
 })();

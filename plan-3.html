@@ -56,6 +56,7 @@
   .red-mark { writing-mode: horizontal-tb; background: var(--vermilion); color: var(--paper); width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
   .seal-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--vermilion); font-weight: 600; margin-bottom: 18px; }
   .seal-tag::before { content: "印"; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 1.5px solid var(--vermilion); font-size: 11px; flex-shrink: 0; }
+  html[lang="en"] .seal-tag::before { content: "CN"; font-size: 9.5px; font-family: "Bahnschrift", sans-serif; }
   .hero h1 { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.26; font-weight: 600; color: var(--indigo); letter-spacing: 0.05em; margin-bottom: 14px; }
   .hero .en-title { font-size: 15.5px; color: #4A5A6E; font-style: italic; margin-bottom: 20px; line-height: 1.55; }
   .hero .lead { font-size: 14px; line-height: 1.9; color: #465160; margin-bottom: 28px; }
@@ -216,21 +217,21 @@
       </div>
     </a>
     <nav class="nav">
-      <a class="active" href="#about">卷壹 · 立会</a>
-      <a href="#archive">卷贰 · 赛事纪实</a>
-      <a href="#chairman">卷叁 · 执委领衔</a>
-      <a href="#registry">卷肆 · 认证名录</a>
+      <a class="active" href="#about" data-zh="卷壹 · 立会" data-en="I · Charter">卷壹 · 立会</a>
+      <a href="#archive" data-zh="卷贰 · 赛事纪实" data-en="II · Chronicle">卷贰 · 赛事纪实</a>
+      <a href="#chairman" data-zh="卷叁 · 执委领衔" data-en="III · Chairman">卷叁 · 执委领衔</a>
+      <a href="#registry" data-zh="卷肆 · 认证名录" data-en="IV · Registry">卷肆 · 认证名录</a>
       <button type="button" id="ncsc-lang-toggle" class="seal-btn" data-i18n="langToggle">EN / 中</button>
     </nav>
   </header>
 
   <section id="top" class="hero">
     <div class="vertical-index serif">
-      <span class="red-mark">中</span>
-      <span>国际脊骨神经运动医学联合会中国区分会 · 贰零贰伍年立</span>
+      <span class="red-mark" data-zh="中" data-en="CN">中</span>
+      <span data-zh="国际脊骨神经运动医学联合会中国区分会 · 贰零贰伍年立" data-en="FICS OFFICIAL CHINA CHAPTER · EST. 2025">国际脊骨神经运动医学联合会中国区分会 · 贰零贰伍年立</span>
     </div>
     <div>
-      <div class="seal-tag">FICS 国际脊骨神经运动医学联合会官方成员 · HTTPS://FICS.SPORT/ASIA-2/</div>
+      <div class="seal-tag" data-zh="FICS 国际脊骨神经运动医学联合会官方成员 · HTTPS://FICS.SPORT/ASIA-2/" data-en="OFFICIAL MEMBER OF FICS · HTTPS://FICS.SPORT/ASIA-2/">FICS 国际脊骨神经运动医学联合会官方成员 · HTTPS://FICS.SPORT/ASIA-2/</div>
       <h1 class="serif" data-zh="以脊为柱 · 以医护国<br>融汇中西运动医学典范" data-en="Eastern Heritage · Global Standard<br>Sports Chiropractic in China">以脊为柱 · 以医护国<br>融汇中西运动医学典范</h1>
       <div class="en-title en-serif">Sports Chiropractic Council-China: promoting, developing &amp; educating sports chiropractic while serving practitioners in China.</div>
       <p class="lead" data-zh="2025 年 3 月经 FICS 年度大会会员投票正式批准成立。扎根中国竞技体育深厚土壤，统筹接待 2025 成都世界运动会 50 余位全球运动脊医，护航大湾区全运会与国家队奥运周期，铸就国际标准的中国运动脊医典范。" data-en="Approved in March 2025 by FICS Annual General Assembly vote, NCSC-China bridges world-class sports chiropractic standards with China’s Olympic heritage — hosting 50+ international clinicians at Chengdu 2025 and serving the Greater Bay Area National Games.">
@@ -242,14 +243,14 @@
       </div>
     </div>
     <div class="diptych">
-      <div class="scroll-photo tall"><img src="assets/team-winter.jpg" alt="冬奥夺金时刻"><div class="cap"><span>冬奥与国家队荣耀时刻</span><b>国家队保障</b></div></div>
-      <div class="scroll-photo short"><img src="assets/twg-fop.jpg" alt="成都世运会 FOP"><div class="cap"><span>2025 成都世运会 FOP</span><b>FICS 国际协作</b></div></div>
+      <div class="scroll-photo tall"><img src="assets/team-winter.jpg" alt="冬奥夺金时刻"><div class="cap"><span data-zh="冬奥与国家队荣耀时刻" data-en="Winter Olympics Gold Moment">冬奥与国家队荣耀时刻</span><b data-zh="国家队保障" data-en="National Team">国家队保障</b></div></div>
+      <div class="scroll-photo short"><img src="assets/twg-fop.jpg" alt="成都世运会 FOP"><div class="cap"><span data-zh="2025 成都世运会 FOP" data-en="Chengdu 2025 FOP">2025 成都世运会 FOP</span><b data-zh="FICS 国际协作" data-en="FICS Collaboration">FICS 国际协作</b></div></div>
     </div>
   </section>
 
   <section id="about" class="chapter tinted">
     <div class="chap-aside">
-      <div class="num mono">卷壹 · 立会与弘道</div>
+      <div class="num mono" data-zh="卷壹 · 立会与弘道" data-en="CHAPTER I · CHARTER">卷壹 · 立会与弘道</div>
       <h2 class="serif" data-zh="宗旨与评估之道" data-en="Mandate &amp; Practice">宗旨与评估之道</h2>
       <p data-zh="推广、发展、教育并服务中国脊骨神经运动医学从业者；融神经功能检测与生物神经力学评估于临床实践。" data-en="Promoting, developing, educating, and serving practitioners in China through neuro-biomechanical science.">推广、发展、教育并服务中国脊骨神经运动医学从业者；融神经功能检测与生物神经力学评估于临床实践。</p>
     </div>
@@ -271,7 +272,7 @@
   <section id="archive" class="vernier-section">
     <div class="vernier-layout">
       <aside class="vernier-aside">
-        <div class="vernier-kicker mono">卷贰 · 赛事纪实</div>
+        <div class="vernier-kicker mono" data-zh="卷贰 · 赛事纪实" data-en="CHAPTER II · CHRONICLE">卷贰 · 赛事纪实</div>
         <div id="ncsc-vernier-active-title" class="vernier-heading serif">成都世界运动会</div>
         <div id="ncsc-vernier-active-sub" class="vernier-active-sub">FICS 国际联合保障</div>
         <nav id="ncsc-vernier-nav" class="vernier-nav" aria-label="Archive Chapters"></nav>
@@ -282,23 +283,36 @@
 
   <section id="chairman" class="chapter tinted">
     <div class="chap-aside">
-      <div class="num mono">卷叁 · 执委领衔</div>
+      <div class="num mono" data-zh="卷叁 · 执委领衔" data-en="CHAPTER III · LEADERSHIP">卷叁 · 执委领衔</div>
       <h2 class="serif" data-zh="委员会主席" data-en="Chairman">委员会主席</h2>
-      <p>Dr. Peng Li<br>清华为起点，深耕国家体育总局临床科研，身兼九项海内外学术与体育重职。</p>
+      <p data-zh="Dr. Peng Li<br>清华为起点，深耕国家体育总局临床科研，身兼九项海内外学术与体育重职。" data-en="Dr. Peng Li, D.C.<br>Clinical &amp; research heritage at Tsinghua University and GASC, holding nine international &amp; academic distinctions.">Dr. Peng Li<br>清华为起点，深耕国家体育总局临床科研，身兼九项海内外学术与体育重职。</p>
     </div>
     <div class="chair-spread">
       <div class="chair-portrait">
         <img src="assets/dr-li-rings.jpg" alt="李鹏博士">
-        <div class="plate"><strong class="serif">李鹏 博士</strong><span class="en-serif">Dr. Peng Li · FICS China Chair</span></div>
+        <div class="plate"><strong class="serif" data-zh="李鹏 博士" data-en="Dr. Peng Li">李鹏 博士</strong><span class="en-serif">Dr. Peng Li · FICS China Chair</span></div>
       </div>
       <div>
-        <div class="quote-bar" data-zh="李鹏教授先后在清华大学以及国家体育总局从事脊骨神经医学的临床和研究。参与保障过亚运会、奥运会、冬奥会、全运会以及世运会等综合体育赛事，保障过数十支国家队、上百名奥运冠军与世界冠军，以及数千名国家队运动员。擅长通过<strong>神经功能检测</strong>、<strong>生物神经力学检测</strong>来评估各类脊柱相关问题、运动表现障碍以及神经行为发育等问题。" data-en="Dr. Peng Li practiced and researched chiropractic at Tsinghua University and the General Administration of Sport of China, supporting Asian, Olympic, Winter Olympic, National, and World Games for dozens of national teams and 100+ Olympic and World champions.">
+        <div class="quote-bar" data-zh="李鹏教授先后在清华大学以及国家体育总局从事脊骨神经医学的临床和研究。参与保障过亚运会、奥运会、冬奥会、全运会以及世运会等综合体育赛事，保障过数十支国家队、上百名奥运冠军与世界冠军，以及数千名国家队运动员。擅长通过<strong>神经功能检测</strong>、<strong>生物神经力学检测</strong>来评估各类脊柱相关问题、运动表现障碍以及神经行为发育等问题。" data-en="Dr. Peng Li practiced and researched chiropractic at Tsinghua University and the General Administration of Sport of China, supporting Asian, Olympic, Winter Olympic, National, and World Games for dozens of national teams and 100+ Olympic and World champions through neurological function and biomechanical assessment.">
           李鹏教授先后在清华大学以及国家体育总局从事脊骨神经医学的临床和研究。参与保障过亚运会、奥运会、冬奥会、全运会以及世运会等综合体育赛事，保障过数十支国家队、上百名奥运冠军与世界冠军，以及数千名国家队运动员。擅长通过<strong>神经功能检测</strong>、<strong>生物神经力学检测</strong>来评估各类脊柱相关问题、运动表现障碍以及神经行为发育等问题。
         </div>
         <div class="pillars">
-          <div class="pillar"><h5 class="serif">国际学位与学会</h5><ul><li>• 美国生命大学脊骨神经医学博士</li><li>• 美国生命大学国际部教授</li><li>• 国际脊骨神经运动医学联合会中国区主席</li><li>• 中国香港运动脊医委员会秘书长</li></ul></div>
-          <div class="pillar"><h5 class="serif">国家体育与奥委体系</h5><ul><li>• 中国奥组委特聘运动表现顾问</li><li>• 国家体育总局运动医学研究所特聘讲师</li><li>• 清华大学 &amp; 国家体育总局临床研究</li></ul></div>
-          <div class="pillar"><h5 class="serif">顶尖高校教研聘任</h5><ul><li>• 北京体育大学外聘教授</li><li>• 上海交通大学硕士研究生行业导师</li><li>• 西南大学运动康复研究所特聘专家</li></ul></div>
+          <div class="pillar"><h5 class="serif" data-zh="国际学位与学会" data-en="International Credentials">国际学位与学会</h5><ul>
+            <li data-zh="• 美国生命大学脊骨神经医学博士" data-en="• Doctor of Chiropractic, Life University (USA)">• 美国生命大学脊骨神经医学博士</li>
+            <li data-zh="• 美国生命大学国际部教授" data-en="• Professor, International Division, Life University">• 美国生命大学国际部教授</li>
+            <li data-zh="• 国际脊骨神经运动医学联合会中国区主席" data-en="• China Chair, FICS">• 国际脊骨神经运动医学联合会中国区主席</li>
+            <li data-zh="• 中国香港运动脊医委员会秘书长" data-en="• Secretary-General, HK Sports Chiropractic Council">• 中国香港运动脊医委员会秘书长</li>
+          </ul></div>
+          <div class="pillar"><h5 class="serif" data-zh="国家体育与奥委体系" data-en="Olympic &amp; National Sports">国家体育与奥委体系</h5><ul>
+            <li data-zh="• 中国奥组委特聘运动表现顾问" data-en="• Special Sports Performance Consultant, COC">• 中国奥组委特聘运动表现顾问</li>
+            <li data-zh="• 国家体育总局运动医学研究所特聘讲师" data-en="• Visiting Lecturer, National Institute of Sports Medicine">• 国家体育总局运动医学研究所特聘讲师</li>
+            <li data-zh="• 清华大学 &amp; 国家体育总局临床研究" data-en="• Clinical Research, Tsinghua Univ. &amp; GASC">• 清华大学 &amp; 国家体育总局临床研究</li>
+          </ul></div>
+          <div class="pillar"><h5 class="serif" data-zh="顶尖高校教研聘任" data-en="Academic Appointments">顶尖高校教研聘任</h5><ul>
+            <li data-zh="• 北京体育大学外聘教授" data-en="• Visiting Professor, Beijing Sport University">• 北京体育大学外聘教授</li>
+            <li data-zh="• 上海交通大学硕士研究生行业导师" data-en="• Graduate Industry Advisor, Shanghai Jiao Tong Univ.">• 上海交通大学硕士研究生行业导师</li>
+            <li data-zh="• 西南大学运动康复研究所特聘专家" data-en="• Special Expert, Sports Rehab Inst., Southwest Univ.">• 西南大学运动康复研究所特聘专家</li>
+          </ul></div>
         </div>
       </div>
     </div>
@@ -306,7 +320,7 @@
 
   <section id="registry" class="chapter" style="border-bottom:none;">
     <div class="chap-aside">
-      <div class="num mono">卷肆 · 认证名录</div>
+      <div class="num mono" data-zh="卷肆 · 认证名录" data-en="CHAPTER IV · REGISTRY">卷肆 · 认证名录</div>
       <h2 class="serif" data-zh="会员档案与联络" data-en="Certified Registry">会员档案与联络</h2>
       <p data-zh="官方核准在册执业会员名录，公开可查，欢迎海内外同仁通过秘书处联络交流。" data-en="Verified NCSC-China practitioners directory and official secretariat contact.">官方核准在册执业会员名录，公开可查，欢迎海内外同仁通过秘书处联络交流。</p>
     </div>
@@ -314,9 +328,9 @@
       <div class="ledger-search"><input id="ncsc-search" type="search" placeholder="输入会员编号（CN00001）、姓名或工作城市..."></div>
       <div id="ncsc-registry-cards" class="ledger-grid"></div>
       <div id="contact" class="contact-ledger">
-        <span>官方联络邮箱：<a href="mailto:fresh200@163.com">fresh200@163.com</a></span>
-        <span>FICS 国际名录：<a href="https://fics.sport/asia-2/" target="_blank" rel="noopener">https://fics.sport/asia-2/</a></span>
-        <span>受理事务：赛事保障 · 学术教育 · 会员核验与入会咨询</span>
+        <span><span data-zh="官方联络邮箱：" data-en="Official Email: ">官方联络邮箱：</span><a href="mailto:fresh200@163.com">fresh200@163.com</a></span>
+        <span><span data-zh="FICS 国际名录：" data-en="FICS Listing: ">FICS 国际名录：</span><a href="https://fics.sport/asia-2/" target="_blank" rel="noopener">https://fics.sport/asia-2/</a></span>
+        <span data-zh="受理事务：赛事保障 · 学术教育 · 会员核验与入会咨询" data-en="Secretariat: Championship Support · Education · Member Verification">受理事务：赛事保障 · 学术教育 · 会员核验与入会咨询</span>
       </div>
     </div>
   </section>
@@ -325,13 +339,13 @@
     <div class="f-left">
       <img src="assets/logo-white.png" alt="">
       <div>
-        <div class="serif" style="font-size:16px;letter-spacing:0.1em;">脊骨神经运动医学委员会 — 中国区分会</div>
+        <div class="serif" style="font-size:16px;letter-spacing:0.1em;" data-zh="脊骨神经运动医学委员会 — 中国区分会" data-en="National Council of Sports Chiropractic — China">脊骨神经运动医学委员会 — 中国区分会</div>
         <div class="mono" style="font-size:10.5px;opacity:0.72;margin-top:4px;">NCSC-CHINA · OFFICIAL MEMBER OF FICS · HTTPS://FICS.SPORT/ASIA-2/</div>
       </div>
     </div>
     <div class="f-right">
       <div><span data-i18n="emailLabel">官方邮箱</span>：<a href="mailto:fresh200@163.com">fresh200@163.com</a></div>
-      <div style="font-size:11px;opacity:0.65;">© 2025 NCSC-CHINA 版权所有</div>
+      <div style="font-size:11px;opacity:0.65;" data-zh="© 2025 NCSC-CHINA 版权所有" data-en="© 2025 NCSC-CHINA. All Rights Reserved.">© 2025 NCSC-CHINA 版权所有</div>
     </div>
   </footer>
 
