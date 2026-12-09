@@ -4,20 +4,16 @@ window.NCSC_DATA = {
       id: 'twg',
       order: '01',
       count: '10',
-      labelZh: '2025 成都世运会',
-      labelEn: 'Chengdu World Games 2025',
+      labelZh: '成都世界运动会',
+      labelEn: 'Chengdu World Games',
+      subZh: 'FICS 国际联合保障',
+      subEn: 'FICS International Delegation',
+      leadZh: '深度参与第 12 届成都世界运动会 FOP 竞赛区与运动员村保障，统筹接待来自世界各地逾 50 位 FICS 认证运动脊医协同执业。',
+      leadEn: 'Hosting over 50 international FICS sports chiropractors across FOP venues and the Athletes Village at The World Games 2025 Chengdu.',
       orientalLabel: '卷甲 · 成都世运会',
       items: [
         {
-          src: 'assets/hero-twg.jpg', pos: '50% 22%', code: 'CHENGDU 2025 · 01',
-          tagZh: 'FICS 国际协作', tagEn: 'FICS DELEGATION',
-          titleZh: '第 12 届成都世界运动会国际保障一线',
-          titleEn: 'The World Games 2025 Chengdu Field Team',
-          descZh: 'NCSC-China 核心团队与来自全球的 FICS 认证运动脊医齐聚成都赛场，协同执行国际标准保障任务。',
-          descEn: 'NCSC-China core leadership collaborating onsite with international FICS sports chiropractors in Chengdu.'
-        },
-        {
-          src: 'assets/twg-clinic.jpg', pos: '50% 20%', code: 'CHENGDU 2025 · 02',
+          src: 'assets/twg-clinic.jpg', pos: '50% 20%', code: 'CHENGDU 2025 · 01',
           tagZh: 'FICS 理疗专区', tagEn: 'FICS CLINIC ZONE',
           titleZh: 'FICS 运动脊医理疗区国际专家团队',
           titleEn: 'FICS Sports Chiropractic Treatment Zone',
@@ -25,7 +21,7 @@ window.NCSC_DATA = {
           descEn: 'Hosting 50+ FICS sports chiropractors worldwide to deliver standardized clinical care across event venues.'
         },
         {
-          src: 'assets/twg-night.jpg', pos: '50% 22%', code: 'CHENGDU 2025 · 03',
+          src: 'assets/twg-night.jpg', pos: '50% 22%', code: 'CHENGDU 2025 · 02',
           tagZh: '国际代表团', tagEn: 'OPENING DELEGATION',
           titleZh: '成都世界运动会国际代表团夜场盛景',
           titleEn: 'International FICS Delegation Night Gathering',
@@ -33,7 +29,7 @@ window.NCSC_DATA = {
           descEn: 'FICS delegates and sports chiropractors from around the globe gathering at the Chengdu main venue.'
         },
         {
-          src: 'assets/twg-team.jpg', pos: '50% 20%', code: 'CHENGDU 2025 · 04',
+          src: 'assets/twg-team.jpg', pos: '50% 20%', code: 'CHENGDU 2025 · 03',
           tagZh: '赛场一线', tagEn: 'FIELD CARE',
           titleZh: '室外赛场与多国参赛运动员协同保障',
           titleEn: 'Field-of-Play Care for International Athletes',
@@ -41,7 +37,7 @@ window.NCSC_DATA = {
           descEn: 'Providing immediate biomechanical evaluation and spinal support for international athletes onsite.'
         },
         {
-          src: 'assets/twg-fop.jpg', pos: '50% 18%', code: 'CHENGDU 2025 · 05',
+          src: 'assets/twg-fop.jpg', pos: '50% 18%', code: 'CHENGDU 2025 · 04',
           tagZh: 'FOP 竞赛区', tagEn: 'FOP AREA',
           titleZh: 'FOP 竞赛区 FICS 运动脊医理疗室执勤',
           titleEn: 'FOP Area FICS Sports Chiropractic Station',
@@ -49,12 +45,20 @@ window.NCSC_DATA = {
           descEn: 'Dedicated Field-of-Play chiropractic treatment room supporting pre-competition activation and recovery.'
         },
         {
-          src: 'assets/twg-sunset.jpg', pos: '50% 24%', code: 'CHENGDU 2025 · 06',
+          src: 'assets/twg-sunset.jpg', pos: '50% 24%', code: 'CHENGDU 2025 · 05',
           tagZh: '50+ 国际脊医', tagEn: 'GLOBAL NETWORK',
           titleZh: '全球 50 余位 FICS 运动脊医成都湖畔留影',
           titleEn: '50+ Global FICS Chiropractors in Chengdu',
           descZh: '跨越洲际与文化的学术及临床友谊，展现 NCSC-China 作为东道主官方分会的国际凝聚力。',
           descEn: 'International camaraderie among 50+ sports chiropractors hosted by NCSC-China during The World Games.'
+        },
+        {
+          src: 'assets/hero-twg.jpg', pos: '50% 22%', code: 'CHENGDU 2025 · 06',
+          tagZh: 'FICS 国际协作', tagEn: 'FICS DELEGATION',
+          titleZh: '第 12 届成都世界运动会国际保障一线',
+          titleEn: 'The World Games 2025 Chengdu Field Team',
+          descZh: 'NCSC-China 核心团队与来自全球的 FICS 认证运动脊医齐聚成都赛场，协同执行国际标准保障任务。',
+          descEn: 'NCSC-China core leadership collaborating onsite with international FICS sports chiropractors in Chengdu.'
         },
         {
           src: 'assets/twg-village.jpg', pos: '50% 22%', code: 'CHENGDU 2025 · 07',
@@ -95,7 +99,11 @@ window.NCSC_DATA = {
       order: '02',
       count: '06',
       labelZh: '奥运冠军赛后保障',
-      labelEn: 'Olympic Champions After-Care',
+      labelEn: 'Olympic Champions Care',
+      subZh: '游泳 · 体操 · 皮划艇',
+      subEn: 'Swimming · Gymnastics · Canoeing',
+      leadZh: '围绕高强度国际大赛周期，为张雨霏、覃海洋、孙佳俊、邹敬园、刘洋、刘浩及季博文等奥运冠军提供精密脊骨神经恢复支持。',
+      leadEn: 'Precision post-competition neuro-spinal recovery supporting Chinese Olympic champions across swimming, gymnastics, and sprint canoeing.',
       orientalLabel: '卷乙 · 奥运冠军',
       items: [
         {
@@ -153,7 +161,11 @@ window.NCSC_DATA = {
       order: '03',
       count: '06',
       labelZh: '中国国家队与综合大赛',
-      labelEn: 'National Teams & Major Games',
+      labelEn: 'National Teams & Games',
+      subZh: '女排 · 冬奥 · 奥运周期',
+      subEn: 'Volleyball · Winter & Summer Games',
+      leadZh: '长期深耕中国国家队一线训练与参赛体系，保障履历横跨奥运会、冬奥会、亚运会、2025 大湾区全国运动会及世界运动会。',
+      leadEn: 'Embedded clinical support across Chinese national squads spanning the Olympics, Winter Olympics, Asian Games, and GBA National Games.',
       orientalLabel: '卷丙 · 国家队与大赛',
       items: [
         {
@@ -210,8 +222,12 @@ window.NCSC_DATA = {
       id: 'clinical',
       order: '04',
       count: '05',
-      labelZh: '临床诊室实录',
-      labelEn: 'Clinical Care Archive',
+      labelZh: '临床评估实录',
+      labelEn: 'Clinical Practice',
+      subZh: '功勋名帅与多项目支持',
+      subEn: 'Coaches & Multi-Sport Care',
+      leadZh: '以神经功能检测与生物神经力学评估为核心，面向国家队功勋教练员及田径、乒乓球、羽毛球、女篮等项目开展个体化临床支持。',
+      leadEn: 'Individualized neurological and biomechanical evaluations supporting national team coaches and elite athletes across diverse sports.',
       orientalLabel: '卷丁 · 临床诊室',
       items: [
         {

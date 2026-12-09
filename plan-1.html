@@ -26,7 +26,7 @@
   body {
     background: var(--ivory); color: var(--ink);
     font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
   }
   .serif { font-family: "Cormorant Garamond", "Garamond", "Noto Serif SC", serif; }
   .cn-serif { font-family: "Noto Serif SC", "STZhongsong", "Songti SC", serif; }
@@ -123,50 +123,117 @@
   .spec-box h4 { font-size: 15.5px; margin-bottom: 6px; }
   .spec-box p { font-size: 12px; line-height: 1.65; color: rgba(251,248,243,0.74); }
 
-  /* Horizontal Exhibition Slider */
-  .slider-section {
-    padding: clamp(46px, 4.5vw, 62px) 0 clamp(44px, 4.5vw, 56px) var(--pad-x);
-    background: var(--parchment); border-bottom: 1px solid var(--line); overflow: hidden;
+  /* Vernier Scroll-Driven Architectural Gallery (28% Sticky Index x 72% Staggered Museum Plates) */
+  .vernier-section {
+    padding: clamp(54px, 5vw, 76px) var(--pad-x);
+    background: var(--parchment);
+    border-bottom: 1px solid var(--line);
   }
-  .slider-head-wrap { padding-right: var(--pad-x); }
-  .quiet-tabs {
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-    margin-bottom: 28px; padding-right: var(--pad-x);
+  .vernier-layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: clamp(32px, 4.2vw, 64px);
+    align-items: start;
   }
-  .tab-group { display: flex; flex-wrap: wrap; gap: 28px; border-bottom: 1px solid var(--line); }
-  .q-tab {
-    background: transparent; border: none; padding: 0 0 12px; font-family: inherit;
-    font-size: 14px; color: var(--muted); letter-spacing: 0.04em;
-    border-bottom: 2px solid transparent; margin-bottom: -1px;
+  .vernier-aside {
+    position: sticky;
+    top: 108px;
+    padding-top: 6px;
   }
-  .q-tab span { font-family: "Bahnschrift", sans-serif; font-size: 11px; color: var(--gold); margin-left: 6px; }
-  .q-tab.active { color: var(--navy); font-weight: 600; border-bottom-color: var(--gold); }
-  .slide-hint { font-size: 11.5px; color: var(--muted); letter-spacing: 0.1em; }
+  .vernier-kicker {
+    font-size: 10.5px; color: var(--gold); font-weight: 700; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .vernier-kicker::before { content: ""; width: 20px; height: 1px; background: var(--gold); }
+  .vernier-heading {
+    font-size: 26px; line-height: 1.3; color: var(--navy); font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .vernier-active-sub {
+    font-size: 12.5px; color: var(--muted); line-height: 1.6;
+    padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line);
+    min-height: 44px;
+  }
+  .vernier-nav {
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .vernier-item {
+    background: transparent; border: none; padding: 4px 0; text-align: left;
+    display: flex; align-items: flex-start; gap: 14px; cursor: pointer;
+    font-family: inherit;
+  }
+  .v-tick {
+    display: block; height: 1px; width: 12px; margin-top: 11px; flex-shrink: 0;
+    background: rgba(6, 33, 63, 0.25);
+    transition: width 0.42s cubic-bezier(.22,1,.36,1), background-color 0.3s ease, height 0.3s ease;
+  }
+  .v-copy { display: flex; flex-direction: column; gap: 3px; }
+  .v-title {
+    font-size: 15px; color: rgba(22, 36, 54, 0.45); font-weight: 500;
+    transition: color 0.3s ease, transform 0.35s ease;
+  }
+  .v-sub {
+    font-size: 11.5px; color: rgba(86, 100, 117, 0.55); letter-spacing: 0.03em;
+    transition: color 0.3s ease;
+  }
+  .vernier-item:hover .v-title { color: rgba(6, 33, 63, 0.8); }
+  .vernier-item.active .v-tick {
+    width: 34px; height: 1.5px; background: var(--gold);
+  }
+  .vernier-item.active .v-title {
+    color: var(--navy); font-weight: 600;
+  }
+  .vernier-item.active .v-sub {
+    color: #937440;
+  }
 
-  .rail-outer { position: relative; }
-  .rail-fade {
-    position: absolute; top: 0; right: 0; bottom: 0; width: 90px; z-index: 3; pointer-events: none;
-    background: linear-gradient(90deg, rgba(242,236,225,0) 0%, rgba(242,236,225,0.92) 100%);
+  /* Right Exhibition Stages (72%) */
+  .vernier-stages {
+    display: flex; flex-direction: column; gap: 58px; min-width: 0;
   }
-  .rail-track { gap: 24px; padding-right: 90px; padding-bottom: 8px; }
-  .slide-card {
-    width: 392px; flex-shrink: 0; background: #fff; border: 1px solid var(--line); padding: 14px 14px 18px;
-    box-shadow: 0 12px 32px rgba(6,33,63,0.05);
+  .vernier-stage {
+    padding-bottom: 44px; border-bottom: 1px solid var(--line);
+    opacity: 0.72; transition: opacity 0.45s ease;
   }
-  .slide-card img { width: 100%; height: 246px; object-fit: cover; display: block; margin-bottom: 14px; }
-  .slide-meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
-  .slide-card h4 { font-size: 16.5px; color: var(--navy); margin-bottom: 6px; }
-  .slide-card p { font-size: 12.2px; color: var(--muted); line-height: 1.65; }
+  .vernier-stage:last-child { border-bottom: none; padding-bottom: 0; }
+  .vernier-stage.is-active { opacity: 1; }
+  .v-stage-head { margin-bottom: 22px; max-width: 680px; }
+  .v-stage-head h3 { font-size: 22px; color: var(--navy); font-weight: 600; margin-bottom: 8px; }
+  .v-stage-head p { font-size: 13.2px; line-height: 1.78; color: var(--muted); }
 
-  .rail-footer {
-    margin-top: 24px; padding-right: var(--pad-x);
-    display: flex; justify-content: space-between; align-items: center; gap: 36px;
+  .v-rail-outer { position: relative; overflow: hidden; }
+  .v-rail-fade {
+    position: absolute; top: 0; right: 0; bottom: 0; width: 78px; z-index: 3; pointer-events: none;
+    background: linear-gradient(90deg, rgba(242,236,225,0) 0%, rgba(242,236,225,0.94) 100%);
   }
-  .scrub-wrap { flex: 1; display: flex; align-items: center; gap: 18px; }
-  .scrub-num { font-size: 11.5px; color: var(--navy); font-weight: 700; min-width: 88px; }
-  .scrub-track { flex: 1; height: 2px; background: rgba(6,33,63,0.14); position: relative; }
-  .scrub-fill { position: absolute; left: 0; top: 0; height: 2px; width: 34%; background: var(--gold); transition: width 0.1s linear; }
-  .scrub-knob { position: absolute; left: 34%; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--navy); border: 2px solid var(--gold); transform: translateX(-50%); transition: left 0.1s linear; }
+  .v-rail { gap: 20px; padding-right: 78px; padding-bottom: 6px; align-items: stretch; }
+  .v-card {
+    width: 310px; flex-shrink: 0; background: #fff; border: 1px solid var(--line);
+    padding: 11px 11px 16px; display: flex; flex-direction: column;
+    box-shadow: 0 10px 26px rgba(6,33,63,0.045);
+  }
+  .v-card-lead { width: 396px; }
+  .v-img-mat {
+    width: 100%; height: 222px; overflow: hidden; background: var(--ivory);
+    margin-bottom: 13px; border: 1px solid rgba(6,33,63,0.06);
+  }
+  .v-img-mat img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.6s cubic-bezier(.22,1,.36,1);
+  }
+  .v-card:hover .v-img-mat img { transform: scale(1.03); }
+  .v-card-body { padding: 0 3px; }
+  .v-card-tag { font-size: 9.5px; color: var(--gold); font-weight: 700; margin-bottom: 5px; }
+  .v-card-body h4 { font-size: 15.5px; color: var(--navy); margin-bottom: 5px; line-height: 1.35; }
+  .v-card-body p { font-size: 12px; color: var(--muted); line-height: 1.62; }
+
+  .v-filament {
+    margin-top: 18px; height: 1.5px; background: rgba(6,33,63,0.12); position: relative;
+  }
+  .v-filament-fill {
+    position: absolute; left: 0; top: 0; height: 1.5px; width: 28%; background: var(--gold);
+    transition: width 0.12s linear;
+  }
 
   /* Chairman */
   .chairman-grid { display: grid; grid-template-columns: 310px 1fr; gap: 44px; align-items: start; }
@@ -221,7 +288,9 @@
   .footer-right b, .footer-right a { color: var(--gold-light); font-weight: 500; text-decoration: none; }
 
   @media (max-width: 1024px) {
-    .hero, .about-top, .chairman-grid, .reg-layout { grid-template-columns: 1fr; }
+    .hero, .about-top, .chairman-grid, .reg-layout, .vernier-layout { grid-template-columns: 1fr; }
+    .vernier-aside { position: relative; top: 0; padding-bottom: 10px; }
+    .vernier-nav { flex-direction: row; flex-wrap: wrap; gap: 14px 24px; }
     .ribbon, .contact-strip { grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .metric { border-right: none; padding: 0; }
     .spec-strip, .cred-3col { grid-template-columns: 1fr; }
@@ -229,8 +298,8 @@
   }
   @media (max-width: 640px) {
     .mandate-grid, .ribbon, .contact-strip { grid-template-columns: 1fr; }
-    .slide-card { width: 300px; }
-    .slide-card img { height: 200px; }
+    .v-card, .v-card-lead { width: 286px; }
+    .v-img-mat { height: 196px; }
     .footer-right { text-align: left; }
   }
 </style>
@@ -319,32 +388,23 @@
     </div>
   </section>
 
-  <section id="archive" class="slider-section">
-    <div class="slider-head-wrap">
-      <div class="sec-header" style="margin-bottom:22px;">
-        <div>
-          <div class="sec-tag mono">02 · ARCHIVAL EXHIBITION · 27 CURATED MOMENTS</div>
-          <h2 class="sec-title cn-serif" data-zh="赛事保障与冠军档案" data-en="Championship &amp; Olympic Archive">赛事保障与冠军档案</h2>
-        </div>
-        <div class="sec-en serif">The World Games 2025 &amp; Olympic Heritage</div>
+  <section id="archive" class="vernier-section">
+    <div class="sec-header" style="margin-bottom:38px;">
+      <div>
+        <div class="sec-tag mono">02 · CHAMPIONSHIP &amp; OLYMPIC CHRONICLE</div>
+        <h2 class="sec-title cn-serif" data-zh="赛事保障与国家队纪实" data-en="Championship &amp; National Team Chronicle">赛事保障与国家队纪实</h2>
       </div>
+      <div class="sec-en serif">The World Games 2025 &amp; Olympic Heritage</div>
     </div>
 
-    <div class="quiet-tabs">
-      <div id="ncsc-tabs" class="tab-group"></div>
-      <div class="slide-hint mono">ARCHIVE · 2025</div>
-    </div>
-
-    <div class="rail-outer">
-      <div class="rail-fade"></div>
-      <div id="ncsc-rail" class="rail-track ncsc-rail-scroll"></div>
-    </div>
-
-    <div class="rail-footer">
-      <div class="scrub-wrap">
-        <span id="ncsc-counter" class="scrub-num mono">01 — 04 / 10</span>
-        <div class="scrub-track"><div id="ncsc-scrub-fill" class="scrub-fill"></div><div id="ncsc-scrub-knob" class="scrub-knob"></div></div>
-      </div>
+    <div class="vernier-layout">
+      <aside class="vernier-aside">
+        <div class="vernier-kicker mono">NCSC — CHINA</div>
+        <div id="ncsc-vernier-active-title" class="vernier-heading cn-serif">成都世界运动会</div>
+        <div id="ncsc-vernier-active-sub" class="vernier-active-sub">FICS 国际联合保障</div>
+        <nav id="ncsc-vernier-nav" class="vernier-nav" aria-label="Archive Chapters"></nav>
+      </aside>
+      <div id="ncsc-vernier-stages" class="vernier-stages"></div>
     </div>
   </section>
 

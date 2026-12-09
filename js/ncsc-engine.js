@@ -176,12 +176,12 @@
   `;
   document.body.appendChild(sw);
 
-  /* Lightbox Controls */
+    /* Lightbox Controls */
   function renderLightbox() {
     const ch = DATA.chapters.find(c => c.id === lightboxState.chapterId) || DATA.chapters[0];
     const item = ch.items[lightboxState.index];
     const isEn = currentLang === 'en';
-    lb.querySelector('#lb-meta').textContent = `${item.code}  ·  ${String(lightboxState.index + 1).padStart(2, '0')} / ${String(ch.items.length).padStart(2, '0')}  ·  ${isEn ? item.tagEn : item.tagZh}`;
+    lb.querySelector('#lb-meta').textContent = `${isEn ? ch.labelEn : ch.labelZh}  ·  ${isEn ? item.tagEn : item.tagZh}`;
     const imgEl = lb.querySelector('#lb-img');
     imgEl.src = item.src;
     imgEl.alt = isEn ? item.titleEn : item.titleZh;
@@ -293,8 +293,157 @@
       </article>`;
   }
 
+  /* Vernier Scroll-Driven Exhibition Mode (Architectural 28% Sticky Index x 72% Framed Horizontal Stages) */
+  let vernierScrollBound = false;
+
+  function updateVernierActive() {
+    const stages = Array.from(document.querySelectorAll('.vernier-stage[data-ch]'));
+    const navItems = Array.from(document.querySelectorAll('.vernier-item[data-ch]'));
+    if (!stages.length || !navItems.length) return;
+
+    const triggerY = window.innerHeight * 0.42;
+    let currentId = stages[0].dataset.ch;
+    for (const st of stages) {
+      const rect = st.getBoundingClientRect();
+      if (rect.top <= triggerY) {
+        currentId = st.dataset.ch;
+      }
+    }
+
+    const ch = DATA.chapters.find(c => c.id === currentId) || DATA.chapters[0];
+    const isEn = currentLang === 'en';
+    const activeTitleEl = document.getElementById('ncsc-vernier-active-title');
+    const activeSubEl = document.getElementById('ncsc-vernier-active-sub');
+    if (activeTitleEl) activeTitleEl.textContent = isEn ? ch.labelEn : ch.labelZh;
+    if (activeSubEl) activeSubEl.textContent = isEn ? (ch.subEn || '') : (ch.subZh || '');
+
+    navItems.forEach(item => item.classList.toggle('active', item.dataset.ch === currentId));
+    stages.forEach(st => st.classList.toggle('is-active', st.dataset.ch === currentId));
+  }
+
+  function attachHorizontalRailDrag(rail, chapterId, fillEl) {
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    let moved = false;
+
+    const syncFill = () => {
+      if (!fillEl) return;
+      const maxScroll = Math.max(1, rail.scrollWidth - rail.clientWidth);
+      const ratio = Math.min(1, Math.max(0, rail.scrollLeft / maxScroll));
+      const visRatio = Math.min(1, rail.clientWidth / Math.max(rail.scrollWidth, 1));
+      const pct = Math.min(100, Math.max(16, (visRatio + ratio * (1 - visRatio)) * 100));
+      fillEl.style.width = pct + '%';
+    };
+
+    rail.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      isDown = true;
+      moved = false;
+      startX = e.clientX;
+      startScroll = rail.scrollLeft;
+      rail.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) moved = true;
+      if (moved) rail.scrollLeft = startScroll - dx * 1.15;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!isDown) return;
+      isDown = false;
+      rail.classList.remove('dragging');
+      setTimeout(() => { moved = false; }, 40);
+    });
+    rail.addEventListener('click', (e) => {
+      if (moved) return;
+      const card = e.target.closest('article[data-idx]');
+      if (!card) return;
+      openLightbox(chapterId, parseInt(card.dataset.idx, 10));
+    });
+    rail.addEventListener('scroll', () => requestAnimationFrame(syncFill), { passive: true });
+    requestAnimationFrame(syncFill);
+  }
+
+  function renderVernierExhibition() {
+    const navEl = document.getElementById('ncsc-vernier-nav');
+    const stagesEl = document.getElementById('ncsc-vernier-stages');
+    if (!navEl || !stagesEl) return false;
+
+    const isEn = currentLang === 'en';
+
+    navEl.innerHTML = DATA.chapters.map((ch, i) => `
+      <button type="button" class="vernier-item ${i === 0 ? 'active' : ''}" data-ch="${ch.id}">
+        <span class="v-tick" aria-hidden="true"></span>
+        <span class="v-copy">
+          <span class="v-title cn-serif">${isEn ? ch.labelEn : ch.labelZh}</span>
+          <span class="v-sub">${isEn ? (ch.subEn || '') : (ch.subZh || '')}</span>
+        </span>
+      </button>
+    `).join('');
+
+    stagesEl.innerHTML = DATA.chapters.map((ch, ci) => {
+      const cardsHtml = ch.items.map((item, idx) => {
+        const title = isEn ? item.titleEn : item.titleZh;
+        const desc = isEn ? item.descEn : item.descZh;
+        const tag = isEn ? item.tagEn : item.tagZh;
+        const isLead = idx === 0;
+        return `
+          <article class="v-card ${isLead ? 'v-card-lead' : ''}" data-idx="${idx}">
+            <div class="v-img-mat">
+              <img src="${item.src}" alt="${title}" loading="lazy" decoding="async" style="object-position:${item.pos}">
+            </div>
+            <div class="v-card-body">
+              <div class="v-card-tag mono">${tag}</div>
+              <h4 class="cn-serif">${title}</h4>
+              <p>${desc}</p>
+            </div>
+          </article>`;
+      }).join('');
+
+      return `
+        <div class="vernier-stage ${ci === 0 ? 'is-active' : ''}" id="stage-${ch.id}" data-ch="${ch.id}">
+          <div class="v-stage-head">
+            <h3 class="cn-serif">${isEn ? ch.labelEn : ch.labelZh}</h3>
+            <p>${isEn ? (ch.leadEn || '') : (ch.leadZh || '')}</p>
+          </div>
+          <div class="v-rail-outer">
+            <div class="v-rail-fade"></div>
+            <div class="v-rail ncsc-rail-scroll" data-stage-rail="${ch.id}">${cardsHtml}</div>
+          </div>
+          <div class="v-filament"><div class="v-filament-fill" data-stage-fill="${ch.id}"></div></div>
+        </div>`;
+    }).join('');
+
+    navEl.querySelectorAll('.vernier-item[data-ch]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById('stage-' + btn.dataset.ch);
+        if (target) {
+          const top = target.getBoundingClientRect().top + window.scrollY - 110;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    stagesEl.querySelectorAll('.v-rail[data-stage-rail]').forEach(rail => {
+      const chId = rail.dataset.stageRail;
+      const fill = stagesEl.querySelector(`.v-filament-fill[data-stage-fill="${chId}"]`);
+      attachHorizontalRailDrag(rail, chId, fill);
+    });
+
+    if (!vernierScrollBound) {
+      vernierScrollBound = true;
+      window.addEventListener('scroll', () => requestAnimationFrame(updateVernierActive), { passive: true });
+      window.addEventListener('resize', () => requestAnimationFrame(updateVernierActive), { passive: true });
+    }
+    updateVernierActive();
+    return true;
+  }
+
   /* Render Horizontal Rail & Tabs */
   function renderExhibition() {
+    if (renderVernierExhibition()) return;
     const tabContainer = document.getElementById('ncsc-tabs');
     const rail = document.getElementById('ncsc-rail');
     if (!tabContainer || !rail) return;
