@@ -23,7 +23,7 @@
   body {
     background: var(--paper); color: var(--ink);
     font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
   }
   .serif { font-family: "Noto Serif SC", "STZhongsong", "Songti SC", serif; }
   .en-serif { font-family: "Georgia", "Palatino Linotype", serif; }
@@ -89,32 +89,72 @@
   .me-box h5 { font-size: 14.5px; color: var(--indigo); margin-bottom: 5px; }
   .me-box p { font-size: 12px; color: #4C5766; line-height: 1.65; }
 
-  /* Handscroll Slider */
-  .handscroll-sec { padding: clamp(44px, 4.5vw, 58px) 0 clamp(44px, 4.5vw, 56px) var(--pad-x); border-bottom: 1px solid var(--line); overflow: hidden; }
-  .hs-header {
-    padding-right: var(--pad-x); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
-    margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line);
+  /* Oriental Vernier Exhibition (28% Sticky Vermilion Index x 72% 4:3 Xuan-Paper Framed Stages) */
+  .vernier-section {
+    padding: clamp(50px, 4.8vw, 72px) var(--pad-x);
+    border-bottom: 1px solid var(--line);
   }
-  .hs-header .tag { font-size: 11px; color: var(--vermilion); font-weight: 700; letter-spacing: 0.16em; margin-bottom: 6px; }
-  .hs-header h2 { font-size: clamp(22px, 2.2vw, 28px); color: var(--indigo); font-weight: 600; letter-spacing: 0.06em; }
-  .hs-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
-  .hs-tab { padding: 7px 16px; font-size: 12.5px; color: var(--muted); font-family: inherit; border: 1px solid var(--line); background: rgba(255,255,255,0.6); }
-  .hs-tab.active { background: var(--indigo); color: var(--paper); border-color: var(--indigo); }
-  .hs-tab i { font-style: normal; font-size: 10.5px; margin-left: 6px; opacity: 0.78; }
+  .vernier-layout {
+    display: grid; grid-template-columns: 260px minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 56px); align-items: start;
+  }
+  .vernier-aside { position: sticky; top: 106px; padding-top: 4px; }
+  .vernier-kicker {
+    display: inline-block; color: var(--vermilion); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.16em; padding-bottom: 7px; border-bottom: 2px solid var(--vermilion); margin-bottom: 14px;
+  }
+  .vernier-heading { font-size: 25px; line-height: 1.35; color: var(--indigo); font-weight: 600; letter-spacing: 0.04em; margin-bottom: 8px; }
+  .vernier-active-sub {
+    font-size: 12.2px; color: var(--muted); line-height: 1.65;
+    padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--line); min-height: 44px;
+  }
+  .vernier-nav { display: flex; flex-direction: column; gap: 18px; }
+  .vernier-item {
+    background: transparent; border: none; padding: 4px 0; text-align: left;
+    display: flex; align-items: flex-start; gap: 14px; cursor: pointer; font-family: inherit;
+  }
+  .v-tick {
+    display: block; height: 1px; width: 12px; margin-top: 11px; flex-shrink: 0;
+    background: rgba(11,37,69,0.24);
+    transition: width 0.42s cubic-bezier(.22,1,.36,1), background-color 0.3s ease, height 0.3s ease;
+  }
+  .v-copy { display: flex; flex-direction: column; gap: 3px; }
+  .v-title { font-family: "Noto Serif SC", "STZhongsong", serif; font-size: 15px; color: rgba(28,38,51,0.44); font-weight: 500; transition: color 0.3s ease; }
+  .v-sub { font-size: 11.5px; color: rgba(97,107,119,0.55); transition: color 0.3s ease; }
+  .vernier-item:hover .v-title { color: rgba(11,37,69,0.82); }
+  .vernier-item.active .v-tick { width: 34px; height: 1.5px; background: var(--vermilion); }
+  .vernier-item.active .v-title { color: var(--indigo); font-weight: 600; }
+  .vernier-item.active .v-sub { color: var(--vermilion); }
 
-  .hs-rail-outer { position: relative; }
-  .hs-fade { position: absolute; top: 0; right: 0; bottom: 0; width: 95px; z-index: 3; pointer-events: none; background: linear-gradient(90deg, rgba(247,243,235,0) 0%, rgba(247,243,235,0.95) 100%); }
-  .hs-track { gap: 22px; padding-right: 95px; padding-bottom: 8px; }
-  .hs-panel { width: 388px; flex-shrink: 0; background: #fff; border: 1px solid var(--line); padding: 12px 12px 16px; position: relative; }
-  .hs-panel::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2.5px; background: linear-gradient(90deg, var(--indigo) 78%, var(--vermilion) 78%); }
-  .hs-panel img { width: 100%; height: 242px; object-fit: cover; display: block; margin-bottom: 12px; }
-  .hs-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--vermilion); font-weight: 700; margin-bottom: 5px; }
-  .hs-panel h4 { font-size: 16.5px; color: var(--indigo); margin-bottom: 5px; }
-  .hs-panel p { font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .vernier-stages { display: flex; flex-direction: column; gap: 56px; min-width: 0; }
+  .vernier-stage { padding-bottom: 42px; border-bottom: 1px solid var(--line); opacity: 0.72; transition: opacity 0.45s ease; }
+  .vernier-stage:last-child { border-bottom: none; padding-bottom: 0; }
+  .vernier-stage.is-active { opacity: 1; }
+  .v-stage-head { margin-bottom: 20px; max-width: 680px; }
+  .v-stage-head h3 { font-family: "Noto Serif SC", "STZhongsong", serif; font-size: 21px; color: var(--indigo); font-weight: 600; letter-spacing: 0.04em; margin-bottom: 7px; }
+  .v-stage-head p { font-size: 13px; line-height: 1.82; color: var(--muted); }
 
-  .hs-ruler { margin-top: 24px; padding-right: var(--pad-x); display: flex; align-items: center; gap: 24px; }
-  .hs-line { flex: 1; height: 2px; background: rgba(11,37,69,0.14); position: relative; }
-  .hs-fill { position: absolute; left: 0; top: 0; width: 32%; height: 2px; background: var(--vermilion); transition: width 0.1s linear; }
+  .v-rail-outer { position: relative; overflow: hidden; }
+  .v-rail-fade {
+    position: absolute; top: 0; right: 0; bottom: 0; width: 78px; z-index: 3; pointer-events: none;
+    background: linear-gradient(90deg, rgba(247,243,235,0) 0%, rgba(247,243,235,0.95) 100%);
+  }
+  .v-rail { gap: 20px; padding-right: 78px; padding-bottom: 6px; align-items: stretch; }
+  .v-card {
+    width: 312px; flex-shrink: 0; background: #fff; border: 1px solid var(--line);
+    padding: 10px 10px 15px; position: relative; display: flex; flex-direction: column;
+  }
+  .v-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2.5px; background: linear-gradient(90deg, var(--indigo) 78%, var(--vermilion) 78%); }
+  .v-img-mat { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper); margin-bottom: 12px; }
+  .v-img-mat img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .v-card:hover .v-img-mat img { transform: scale(1.03); }
+  .v-card-body { padding: 0 3px; }
+  .v-card-tag { font-size: 9.5px; color: var(--vermilion); font-weight: 700; margin-bottom: 5px; }
+  .v-card-body h4 { font-family: "Noto Serif SC", "STZhongsong", serif; font-size: 15.5px; color: var(--indigo); margin-bottom: 5px; line-height: 1.38; }
+  .v-card-body p { font-size: 12px; color: var(--muted); line-height: 1.62; }
+
+  .v-filament { margin-top: 18px; height: 1.5px; background: rgba(11,37,69,0.13); position: relative; }
+  .v-filament-fill { position: absolute; left: 0; top: 0; height: 1.5px; width: 28%; background: var(--vermilion); transition: width 0.12s linear; }
 
   .chair-spread { display: grid; grid-template-columns: 265px 1fr; gap: 34px; }
   .chair-portrait { background: #fff; padding: 10px; border: 1px solid var(--line); }
@@ -150,8 +190,10 @@
   .f-right a { color: #F2D3A0; text-decoration: none; }
 
   @media (max-width: 1024px) {
-    .hero { grid-template-columns: 1fr; }
+    .hero, .vernier-layout { grid-template-columns: 1fr; }
     .vertical-index { display: none; }
+    .vernier-aside { position: relative; top: 0; }
+    .vernier-nav { flex-direction: row; flex-wrap: wrap; gap: 14px 24px; }
     .chapter, .chair-spread { grid-template-columns: 1fr; gap: 24px; }
     .mission-grid, .ledger-grid { grid-template-columns: 1fr 1fr; }
     .method-row, .pillars { grid-template-columns: 1fr; }
@@ -159,8 +201,7 @@
   }
   @media (max-width: 640px) {
     .mission-grid, .ledger-grid, .diptych { grid-template-columns: 1fr; }
-    .hs-panel { width: 300px; }
-    .hs-panel img { height: 200px; }
+    .v-card { width: 280px; }
     .f-right { text-align: left; }
   }
 </style>
@@ -176,7 +217,7 @@
     </a>
     <nav class="nav">
       <a class="active" href="#about">卷壹 · 立会</a>
-      <a href="#archive">卷贰 · 影像长卷</a>
+      <a href="#archive">卷贰 · 赛事纪实</a>
       <a href="#chairman">卷叁 · 执委领衔</a>
       <a href="#registry">卷肆 · 认证名录</a>
       <button type="button" id="ncsc-lang-toggle" class="seal-btn" data-i18n="langToggle">EN / 中</button>
@@ -196,7 +237,7 @@
         2025 年 3 月经 FICS 年度大会会员投票正式批准成立。扎根中国竞技体育深厚土壤，统筹接待 2025 成都世界运动会 50 余位全球运动脊医，护航大湾区全运会与国家队奥运周期，铸就国际标准的中国运动脊医典范。
       </p>
       <div class="hero-btns">
-        <a class="btn-indigo" href="#archive" data-zh="展阅影像长卷" data-en="Exhibition Scroll">展阅影像长卷</a>
+        <a class="btn-indigo" href="#archive" data-zh="阅览赛事纪实" data-en="Major Games Chronicle">阅览赛事纪实</a>
         <a class="btn-paper" href="https://fics.sport/asia-2/" target="_blank" rel="noopener" data-i18n="ficsOfficial">FICS 亚洲区官方名录</a>
       </div>
     </div>
@@ -227,21 +268,15 @@
     </div>
   </section>
 
-  <section id="archive" class="handscroll-sec">
-    <div class="hs-header">
-      <div>
-        <div class="tag mono">卷贰 · 影像长卷</div>
-        <h2 class="serif" data-zh="赛事护航与国家队荣耀" data-en="Major Games &amp; National Team Heritage">赛事护航与国家队荣耀</h2>
-      </div>
-      <div id="ncsc-tabs" class="hs-tabs"></div>
-    </div>
-    <div class="hs-rail-outer">
-      <div class="hs-fade"></div>
-      <div id="ncsc-rail" class="hs-track ncsc-rail-scroll"></div>
-    </div>
-    <div class="hs-ruler">
-      <span id="ncsc-counter" class="mono" style="font-size:11px;color:var(--vermilion);font-weight:700;">01 — 04 / 06</span>
-      <div class="hs-line"><div id="ncsc-scrub-fill" class="hs-fill"></div></div>
+  <section id="archive" class="vernier-section">
+    <div class="vernier-layout">
+      <aside class="vernier-aside">
+        <div class="vernier-kicker mono">卷贰 · 赛事纪实</div>
+        <div id="ncsc-vernier-active-title" class="vernier-heading serif">成都世界运动会</div>
+        <div id="ncsc-vernier-active-sub" class="vernier-active-sub">FICS 国际联合保障</div>
+        <nav id="ncsc-vernier-nav" class="vernier-nav" aria-label="Archive Chapters"></nav>
+      </aside>
+      <div id="ncsc-vernier-stages" class="vernier-stages"></div>
     </div>
   </section>
 

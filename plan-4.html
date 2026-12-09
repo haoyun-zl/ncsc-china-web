@@ -22,11 +22,11 @@
   body {
     background: var(--white); color: var(--ink);
     font-family: "Inter", "Noto Sans SC", "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
   }
   .mono { font-family: "Inter", "Bahnschrift", monospace; letter-spacing: 0.11em; text-transform: uppercase; }
 
-  .canvas { max-width: 1340px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); overflow: hidden; }
+  .canvas { max-width: 1340px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); overflow-x: clip; }
 
   .header {
     position: sticky; top: 0; z-index: 100;
@@ -80,28 +80,70 @@
   .block-head h2 { font-size: clamp(20px, 2vw, 24px); font-weight: 700; color: var(--navy); }
   .block-head span { font-size: 11px; color: var(--cobalt); font-weight: 600; }
 
-  /* Clinical Horizontal Carousel */
-  .clin-slider { padding: 48px 0 44px 36px; border-bottom: 1px solid var(--line); overflow: hidden; }
-  .cs-head { padding-right: 36px; }
-  .cs-tabs { padding-right: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
-  .cs-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .cp { padding: 7px 16px; font-size: 12px; border: 1px solid var(--line); color: var(--steel); background: #fff; font-family: inherit; }
-  .cp.active { background: var(--navy); color: #fff; border-color: var(--navy); font-weight: 600; }
-  .cp b { font-family: "Inter", monospace; font-size: 10.5px; margin-left: 6px; opacity: 0.78; }
+  /* Clinical Vernier Exhibition (260px Sticky Blueprint Index x 72% 4:3 Clinical Case Plates) */
+  .vernier-section { padding: 52px 36px; border-bottom: 1px solid var(--line); }
+  .vernier-layout {
+    display: grid; grid-template-columns: 255px minmax(0, 1fr);
+    gap: 44px; align-items: start;
+  }
+  .vernier-aside { position: sticky; top: 96px; padding-top: 4px; }
+  .vernier-kicker {
+    font-size: 10px; color: var(--cobalt); font-weight: 700; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .vernier-kicker::before { content: ""; width: 18px; height: 1px; background: var(--cobalt); }
+  .vernier-heading { font-size: 23px; line-height: 1.3; color: var(--navy); font-weight: 700; margin-bottom: 6px; }
+  .vernier-active-sub {
+    font-size: 12px; color: var(--steel); line-height: 1.6;
+    padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--line); min-height: 42px;
+  }
+  .vernier-nav { display: flex; flex-direction: column; gap: 16px; }
+  .vernier-item {
+    background: transparent; border: none; padding: 4px 0; text-align: left;
+    display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-family: inherit;
+  }
+  .v-tick {
+    display: block; height: 1px; width: 12px; margin-top: 10px; flex-shrink: 0;
+    background: rgba(7,36,72,0.22);
+    transition: width 0.42s cubic-bezier(.22,1,.36,1), background-color 0.3s ease, height 0.3s ease;
+  }
+  .v-copy { display: flex; flex-direction: column; gap: 2px; }
+  .v-title { font-size: 14.5px; color: rgba(15,28,46,0.44); font-weight: 500; transition: color 0.3s ease; }
+  .v-sub { font-size: 11px; color: rgba(88,106,130,0.56); transition: color 0.3s ease; }
+  .vernier-item:hover .v-title { color: var(--navy); }
+  .vernier-item.active .v-tick { width: 32px; height: 1.5px; background: var(--cobalt); }
+  .vernier-item.active .v-title { color: var(--navy); font-weight: 700; }
+  .vernier-item.active .v-sub { color: var(--cobalt); }
 
-  .cs-rail-wrap { position: relative; }
-  .cs-fade { position: absolute; top: 0; right: 0; bottom: 0; width: 90px; z-index: 3; pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.96) 100%); }
-  .cs-track { gap: 18px; padding-right: 90px; padding-bottom: 8px; }
-  .cs-card { width: 360px; flex-shrink: 0; background: #fff; border: 1px solid var(--line); padding: 12px 12px 16px; }
-  .cs-card img { width: 100%; height: 222px; object-fit: cover; display: block; margin-bottom: 12px; }
-  .cs-card .c-k { font-size: 10px; color: var(--cobalt); font-weight: 700; margin-bottom: 5px; }
-  .cs-card h4 { font-size: 15.5px; color: var(--navy); margin-bottom: 5px; }
-  .cs-card p { font-size: 12px; color: var(--steel); line-height: 1.6; }
+  .vernier-stages { display: flex; flex-direction: column; gap: 50px; min-width: 0; }
+  .vernier-stage { padding-bottom: 38px; border-bottom: 1px solid var(--line); opacity: 0.72; transition: opacity 0.45s ease; }
+  .vernier-stage:last-child { border-bottom: none; padding-bottom: 0; }
+  .vernier-stage.is-active { opacity: 1; }
+  .v-stage-head { margin-bottom: 18px; max-width: 660px; }
+  .v-stage-head h3 { font-size: 20px; color: var(--navy); font-weight: 700; margin-bottom: 6px; }
+  .v-stage-head p { font-size: 12.8px; line-height: 1.75; color: var(--steel); }
 
-  .cs-progress { margin-top: 22px; padding-right: 36px; display: flex; align-items: center; }
-  .seg-bar { display: flex; gap: 6px; flex: 1; }
-  .seg { flex: 1; height: 3px; background: var(--line); transition: background 0.2s; }
-  .seg.on { background: var(--cobalt); }
+  .v-rail-outer { position: relative; overflow: hidden; }
+  .v-rail-fade {
+    position: absolute; top: 0; right: 0; bottom: 0; width: 74px; z-index: 3; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.96) 100%);
+  }
+  .v-rail { gap: 16px; padding-right: 74px; padding-bottom: 6px; align-items: stretch; }
+  .v-card {
+    width: 306px; flex-shrink: 0; background: #fff; border: 1px solid var(--line);
+    padding: 10px 10px 15px; display: flex; flex-direction: column;
+  }
+  .v-card:hover { border-color: #B4C8DF; }
+  .v-img-mat { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--lab); margin-bottom: 11px; }
+  .v-img-mat img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .v-card:hover .v-img-mat img { transform: scale(1.03); }
+  .v-card-body { padding: 0 2px; }
+  .v-card-tag { font-size: 9.5px; color: var(--cobalt); font-weight: 700; margin-bottom: 4px; }
+  .v-card-body h4 { font-size: 15px; color: var(--navy); font-weight: 600; margin-bottom: 4px; line-height: 1.35; }
+  .v-card-body p { font-size: 11.8px; color: var(--steel); line-height: 1.6; }
+
+  .v-filament { margin-top: 16px; height: 1.5px; background: var(--line); position: relative; }
+  .v-filament-fill { position: absolute; left: 0; top: 0; height: 1.5px; width: 28%; background: var(--cobalt); transition: width 0.12s linear; }
 
   .chair-grid { display: grid; grid-template-columns: 300px 1fr; gap: 28px; }
   .chair-photo-box { background: #fff; border: 1px solid var(--line); padding: 12px; }
@@ -142,18 +184,18 @@
   .f-r a { color: #8AC2FF; text-decoration: none; }
 
   @media (max-width: 1024px) {
-    .hero, .chair-grid { grid-template-columns: 1fr; }
+    .hero, .chair-grid, .vernier-layout { grid-template-columns: 1fr; }
+    .vernier-aside { position: relative; top: 0; }
+    .vernier-nav { flex-direction: row; flex-wrap: wrap; gap: 12px 22px; }
     .hero-left { border-right: none; border-bottom: 1px solid var(--line); }
     .method-strip, .contact-grid { grid-template-columns: 1fr 1fr; }
     .cred-list { grid-template-columns: 1fr 1fr; }
     .nav a { display: none; }
   }
   @media (max-width: 640px) {
-    .header, .hero-left, .block { padding-left: 20px; padding-right: 20px; }
-    .clin-slider { padding-left: 20px; }
-    .cs-head, .cs-tabs, .cs-progress { padding-right: 20px; }
+    .header, .hero-left, .block, .vernier-section { padding-left: 20px; padding-right: 20px; }
     .hero-bento, .method-strip, .cred-list, .contact-grid { grid-template-columns: 1fr; }
-    .cs-card { width: 290px; }
+    .v-card { width: 276px; }
     .f-r { text-align: left; }
   }
 </style>
@@ -212,23 +254,19 @@
       <div class="m-col"><div class="m-idx mono">04 / CHAMPIONSHIPS</div><h4 data-zh="国际综合赛事保障" data-en="Major Games Coverage">国际综合赛事保障</h4><p data-zh="统筹多国 FICS 专家团队落地中国，提供世界级赛场 FOP 现场临床支持。" data-en="Coordinating global FICS delegations for onsite FOP clinical care.">统筹多国 FICS 专家团队落地中国，提供世界级赛场 FOP 现场临床支持。</p></div>
     </section>
 
-    <section id="archive" class="clin-slider">
-      <div class="cs-head">
-        <div class="block-head" style="margin-bottom:18px;">
-          <h2 data-zh="赛事保障与临床影像档案" data-en="Championship &amp; Clinical Archive">赛事保障与临床影像档案</h2>
-          <span class="mono">SECTION 01 // 27 VERIFIED RECORDS</span>
-        </div>
+    <section id="archive" class="vernier-section">
+      <div class="block-head" style="margin-bottom:32px;">
+        <h2 data-zh="赛事保障与临床实录" data-en="Championship &amp; Clinical Chronicle">赛事保障与临床实录</h2>
+        <span class="mono">SECTION 01 // FIELD &amp; CLINICAL ARCHIVE</span>
       </div>
-      <div class="cs-tabs">
-        <div id="ncsc-tabs" class="cs-pills"></div>
-        <span id="ncsc-counter" class="mono" style="font-size:10.5px;color:var(--steel);">01 — 04 / 06</span>
-      </div>
-      <div class="cs-rail-wrap">
-        <div class="cs-fade"></div>
-        <div id="ncsc-rail" class="cs-track ncsc-rail-scroll"></div>
-      </div>
-      <div class="cs-progress">
-        <div id="ncsc-seg-bar" class="seg-bar"></div>
+      <div class="vernier-layout">
+        <aside class="vernier-aside">
+          <div class="vernier-kicker mono">NCSC — CHINA</div>
+          <div id="ncsc-vernier-active-title" class="vernier-heading">成都世界运动会</div>
+          <div id="ncsc-vernier-active-sub" class="vernier-active-sub">FICS 国际联合保障</div>
+          <nav id="ncsc-vernier-nav" class="vernier-nav" aria-label="Archive Chapters"></nav>
+        </aside>
+        <div id="ncsc-vernier-stages" class="vernier-stages"></div>
       </div>
     </section>
 

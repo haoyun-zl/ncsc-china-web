@@ -388,15 +388,14 @@
         const title = isEn ? item.titleEn : item.titleZh;
         const desc = isEn ? item.descEn : item.descZh;
         const tag = isEn ? item.tagEn : item.tagZh;
-        const isLead = idx === 0;
         return `
-          <article class="v-card ${isLead ? 'v-card-lead' : ''}" data-idx="${idx}">
+          <article class="v-card" data-idx="${idx}">
             <div class="v-img-mat">
-              <img src="${item.src}" alt="${title}" loading="lazy" decoding="async" style="object-position:${item.pos}">
+              <img src="${item.src}" alt="${title}" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async" style="object-position:${item.pos}">
             </div>
             <div class="v-card-body">
               <div class="v-card-tag mono">${tag}</div>
-              <h4 class="cn-serif">${title}</h4>
+              <h4 class="v-card-heading">${title}</h4>
               <p>${desc}</p>
             </div>
           </article>`;
@@ -405,7 +404,7 @@
       return `
         <div class="vernier-stage ${ci === 0 ? 'is-active' : ''}" id="stage-${ch.id}" data-ch="${ch.id}">
           <div class="v-stage-head">
-            <h3 class="cn-serif">${isEn ? ch.labelEn : ch.labelZh}</h3>
+            <h3 class="v-stage-title">${isEn ? ch.labelEn : ch.labelZh}</h3>
             <p>${isEn ? (ch.leadEn || '') : (ch.leadZh || '')}</p>
           </div>
           <div class="v-rail-outer">

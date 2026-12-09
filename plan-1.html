@@ -198,7 +198,7 @@
   .vernier-stage:last-child { border-bottom: none; padding-bottom: 0; }
   .vernier-stage.is-active { opacity: 1; }
   .v-stage-head { margin-bottom: 22px; max-width: 680px; }
-  .v-stage-head h3 { font-size: 22px; color: var(--navy); font-weight: 600; margin-bottom: 8px; }
+  .v-stage-head h3 { font-family: "Noto Serif SC", "STZhongsong", serif; font-size: 22px; color: var(--navy); font-weight: 600; margin-bottom: 8px; }
   .v-stage-head p { font-size: 13.2px; line-height: 1.78; color: var(--muted); }
 
   .v-rail-outer { position: relative; overflow: hidden; }
@@ -208,13 +208,12 @@
   }
   .v-rail { gap: 20px; padding-right: 78px; padding-bottom: 6px; align-items: stretch; }
   .v-card {
-    width: 310px; flex-shrink: 0; background: #fff; border: 1px solid var(--line);
+    width: 316px; flex-shrink: 0; background: #fff; border: 1px solid var(--line);
     padding: 11px 11px 16px; display: flex; flex-direction: column;
     box-shadow: 0 10px 26px rgba(6,33,63,0.045);
   }
-  .v-card-lead { width: 396px; }
   .v-img-mat {
-    width: 100%; height: 222px; overflow: hidden; background: var(--ivory);
+    width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--ivory);
     margin-bottom: 13px; border: 1px solid rgba(6,33,63,0.06);
   }
   .v-img-mat img {
@@ -224,7 +223,7 @@
   .v-card:hover .v-img-mat img { transform: scale(1.03); }
   .v-card-body { padding: 0 3px; }
   .v-card-tag { font-size: 9.5px; color: var(--gold); font-weight: 700; margin-bottom: 5px; }
-  .v-card-body h4 { font-size: 15.5px; color: var(--navy); margin-bottom: 5px; line-height: 1.35; }
+  .v-card-body h4 { font-family: "Noto Serif SC", "STZhongsong", serif; font-size: 15.5px; color: var(--navy); margin-bottom: 5px; line-height: 1.35; }
   .v-card-body p { font-size: 12px; color: var(--muted); line-height: 1.62; }
 
   .v-filament {
@@ -298,8 +297,7 @@
   }
   @media (max-width: 640px) {
     .mandate-grid, .ribbon, .contact-strip { grid-template-columns: 1fr; }
-    .v-card, .v-card-lead { width: 286px; }
-    .v-img-mat { height: 196px; }
+    .v-card { width: 280px; }
     .footer-right { text-align: left; }
   }
 </style>
